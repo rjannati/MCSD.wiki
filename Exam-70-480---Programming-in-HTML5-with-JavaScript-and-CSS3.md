@@ -1,8 +1,8 @@
 1. Implement and Manipulate Document Structures and Objects
     1.  Create the document structure by using HTML
-            1.  Structure the UI by using semantic markup including markup for search engines and screen readers such as 
+        1.  Structure the UI by using semantic markup including markup for search engines and screen readers such as 
                 `<section>`, `<article>`, `<nav>`, `<footer>` and `<aside>`
-            2.  Create a layout container in HTML
+        2.  Create a layout container in HTML
     2.  Write code that interacts with UI controls
         1.  Programmatically add and modify HTML elements
         2.  Implement Media Controls

@@ -115,12 +115,12 @@ Javascript provides the means to modify the web page.  The Document Object Model
 
 `<video>`
 
-Attributes 
+##### Attributes
 
 `src` - path to video
 `controls` - displays video playback controls and volume
 
-Children
+##### Children
 
 Fallback content is displayed when video is not supported by the browser.
 
@@ -136,25 +136,26 @@ Not all browsers support the same codec.  In order to support multiple codecs, t
     <source src="video.avi" type="video/avi"/>
 </video>
 ```
+
 `<source>` has the follwing attributes
 
 * `src` - path of the video file
 * `type` - mime type of the video file.
 
-Other attributes
+##### Other attributes
 
-`width` & `height` - can be controlled via css
-`autoplay` - plays the video immediately
-`loop` - loops video playback
-`muted` - play with sound turned off by default
-`poster` - url of image to display before a video is played
-`preload` - how to preload the video
-values
-`none` - does not buffer file
-`auto` - buffers media file only
-`metadata` - buffers only the metadata of the video file.
+* `width` & `height` - can be controlled via css
+* `autoplay` - plays the video immediately
+* `loop` - loops video playback
+* `muted` - play with sound turned off by default
+* `poster` - url of image to display before a video is played
+* `preload` - how to preload the video
+  
+  * `none` - does not buffer file
+  * `auto` - buffers media file only
+  * `metadata` - buffers only the metadata of the video file.
 
-Video Text Tracks
+##### Video Text Tracks
 
 `<track>` - new child element of video which should be placed after all source elements.
 

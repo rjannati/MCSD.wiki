@@ -115,9 +115,60 @@ Javascript provides the means to modify the web page.  The Document Object Model
 
 `<video>`
 
+Attributes 
+
+`src` - path to video
+`controls` - displays video playback controls and volume
+
+Children
+
+Fallback content is displayed when video is not supported by the browser.
+
+```HTML
+<video><p>This browser does not support embedded video</p></video>
+```
+
+Not all browsers support the same codec.  In order to support multiple codecs, the `<source>` tag can be used.
+
+```HTML
+<video>
+    <source src="video.mp4" type="video/mp4"/>
+    <source src="video.avi" type="video/avi"/>
+</video>
+```
+`<source>` has the follwing attributes
+
+* `src` - path of the video file
+* `type` - mime type of the video file.
+
+Other attributes
+
+`width` & `height` - can be controlled via css
+`autoplay` - plays the video immediately
+`loop` - loops video playback
+`muted` - play with sound turned off by default
+`poster` - url of image to display before a video is played
+`preload` - how to preload the video
+values
+`none` - does not buffer file
+`auto` - buffers media file only
+`metadata` - buffers only the metadata of the video file.
+
+Video Text Tracks
+
+`<track>` - new child element of video which should be placed after all source elements.
+
+attributes
+
+kind - type of track, subtitles, captions, descriptions
+src - path of `vtt` file
+srclang - language of subtitles
+
 #### 1.2.2.2 Audio
 
 `<audio>`
+
+It is essentially the same as the video element, but has no width and height attribute (no visual component) nor a poster attribute.
 
 ### 1.2.3  Implement HTML5 Canvas
 

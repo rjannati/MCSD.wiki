@@ -39,24 +39,24 @@ HTML5 introduces a set of elements called semantic elements.  **Semantic element
 Below is a list of semantic elements introduced in HTML5
 
 <!--TODO:  Group these elements by function and provide examples in codepen. -->
-Element    | Description
------------|---------
-[`<article>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)|A complete self contained composition in a document, page, appication or site|
-[`<aside>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside)| Section of a page that is tangentially related to the content of the parenting sectioning content|
-[`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details)|Interactive element taht is collapsible which provides detail information.  Also see the `<summary>` element.|
-[`<figcaption>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figcaption)|caption for figure element.|
-[`<figure>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure)|grouping content that is self contained illustrations, diagrams, etc.|
-[`<footer>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer)|footer for its nearest ancestor, main, sectioning content or sectioning root element.|
-[`<header>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header)|introductory content for its nearest ancestor, main element, sectioning content or sectioning root element.|
-[`<mark>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header)|represents a run of text to be highlighted.|
-[`<main>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)|main content of body of a document or application|
-[`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav)|section of a page that links to other pages or parts within the page.|
-[`<section>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section)|thematic grouping of content typically with a heading.|
-[`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary)|summary, caption or legend for a `<details>` element.|
-[`<time>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time)|element that represents a time with an optional machine readable date time attribute.|
-[`<h1>-<h6>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements)|headings for sections from highest (`<h1>`) to lowest (`<h6>`).|
-[`<progress>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress)| represents the completion progress of a task (determinate & indeterminate).|
-[`<hgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements)|elements that allow the grouping of headers.   This element is not part of the W3C HTML specification but the WHATWG version of HTML|
+| Element                                                                                   | Description                                                                                                                          |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [`<article>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)          | A complete self contained composition in a document, page, appication or site                                                        |
+| [`<aside>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside)              | Section of a page that is tangentially related to the content of the parenting sectioning content                                    |
+| [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details)          | Interactive element taht is collapsible which provides detail information.  Also see the `<summary>` element.                        |
+| [`<figcaption>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figcaption)    | caption for figure element.                                                                                                          |
+| [`<figure>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure)            | grouping content that is self contained illustrations, diagrams, etc.                                                                |
+| [`<footer>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer)            | footer for its nearest ancestor, main, sectioning content or sectioning root element.                                                |
+| [`<header>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header)            | introductory content for its nearest ancestor, main element, sectioning content or sectioning root element.                          |
+| [`<mark>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header)              | represents a run of text to be highlighted.                                                                                          |
+| [`<main>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)                | main content of body of a document or application                                                                                    |
+| [`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav)                  | section of a page that links to other pages or parts within the page.                                                                |
+| [`<section>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section)          | thematic grouping of content typically with a heading.                                                                               |
+| [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary)          | summary, caption or legend for a `<details>` element.                                                                                |
+| [`<time>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time)                | element that represents a time with an optional machine readable date time attribute.                                                |
+| [`<h1>-<h6>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements) | headings for sections from highest (`<h1>`) to lowest (`<h6>`).                                                                      |
+| [`<progress>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress)        | represents the completion progress of a task (determinate & indeterminate).                                                          |
+| [`<hgroup>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements)  | elements that allow the grouping of headers.   This element is not part of the W3C HTML specification but the WHATWG version of HTML |
 
 Semantic elements aids search engine optimization (SEO) as well as screen readers.
 
@@ -65,11 +65,51 @@ Semantic elements aids search engine optimization (SEO) as well as screen reader
    ---
 
 ##  1.2 Write code that interacts with UI controls
-1.  Programmatically add and modify HTML elements
+Javascript provides the means to modify the web page.  The Document Object Model is the Javascript object model of the HTML document.  HTML elements can be added, deleted or manipulated via Javascript and the DOM.
+### 1.2.1 Programmatically Add and Modify HTML Elements
+#### 1.2.1.1 Selecting Items in the DOM
+[`document.getElementById(id:string)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById) - Returns an element where the element matches the `id` attribute of the element.
 
-2.  Implement Media Controls
-3.  Implement HTML5 Canvas
-4.  Implement SVG Graphics
+[`document.getElementByClassName(class:string)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByClassName) - Returns an array of elements where the elements matches the `class` attribute.
+
+[`document.getElementByTagName(name:string)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementsByTagName) - Returns an array of elements where the elements matches the HTML element.
+
+[`document.querySelector(cssSelector:string)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) - Returns the first element where the elements satisfies the query selector.
+
+[`document.querySelectorAll(cssSelector:string)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll) - Returns an array of elements where the elements satisfies the query selector.
+
+#### 1.2.1.2 Altering the DOM
+##### 1.2.1.2.1 Creating and Placing New Nodes
+
+[`document.createElement(tagname:string, options:object)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) - Creates an HTML element
+[`Node.appendChild(child)`](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild) - Adds a child at the end of the list of children of the Html element `Node` and returns a reference to the newly added node.
+[`parentNode.insertBefore(newNode, referenceNode)`](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild) - inserts a node before the reference node as a child of the parent node.  ReferenceNode is not optional; either pass a node or null.  Returns the added child except when a new node is a document fragment.
+##### 1.2.1.2.2 Useful properties on Node/Element
+`childNodes` - collection of all child elements of the parent element.
+`firstChild` - the first child of the parent element.
+`lastChild` - the last child of the parent element.
+`hasChildNodes` - returns true if the parent element has children.  A good practice is to check before accessing other properties.
+##### 1.2.1.2.3 Removing Elements/Nodes
+
+`Node.removeChild(child)` - child is the node to be removed.  Returns the removed element/node.
+
+##### 1.2.1.2.4 Replacing elements
+
+`parentNode.replaceChild(newChild, oldChild)` - TODO: add description
+
+### 1.2.2  Implement Media Controls
+
+#### 1.2.2.1 Video
+
+`<video>` 
+
+
+#### 1.2.2.2 Audio
+
+`<audio>`
+
+### 1.2.3  Implement HTML5 Canvas
+### 1.2.4  Implement SVG Graphics
 ##  1.3 Apply styling to HTML elements programmatically
 1.  Change the location of an element
 2.  Apply a transform.

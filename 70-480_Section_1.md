@@ -32,7 +32,9 @@ One thing to keep in mind is that certain elements can be rendered differently a
 
 * **Block** - block elements appear on its own line.  There is a line break before and after the element.  Examples are `<p>`, `<div>`, and `<table>` elements.  In the example above, the `<p id='para'>` element is a block element.
 
-* **Inline** - elements that are inline sit on the same line.  Examples are `<span>`, `<a>`, `<strong>`, and `<em>` elements.  In the example above, `<a id="hyperlink">` is an inline element.  
+* **Inline** - elements that are inline sit on the same line.  Examples are `<span>`, `<a>`, `<strong>`, and `<em>` elements.  In the example above, `<a id="hyperlink">` is an inline element.
+
+---
 
 ## 1.1 Create the document structure by using HTML
 
@@ -246,16 +248,22 @@ The `startAngle` and `endAngle` are in radians.  `antiClockwise` is an optional 
 
 ### 1.2.4  Implement SVG Graphics
 
+---
+
 ## 1.3 Apply styling to HTML elements programmatically
 
 1. Change the location of an element
 2. Apply a transform.
 3. Show and hide elements
 
+---
+
 ## 1.4 Implement HTML5 APIs
 
 1. Implement Storage APIs
 2. Geolocation API
+
+---
 
 ## 1.5 Establish the scope of objects and variables
 
@@ -263,6 +271,8 @@ The `startAngle` and `endAngle` are in radians.  `antiClockwise` is an optional 
 2. keep objects out of the global namespace
 3. use the “this” keyword to reference an object that fired an event
 4. scope variables locally and globally
+
+---
 
 ## 1.6 Create and implement objects and methods
 

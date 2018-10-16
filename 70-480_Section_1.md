@@ -459,6 +459,19 @@ TODO: Storage Example.
 
 ### 1.4.2 Geolocation API
 
+A reference to the geolocation api can be obtained via this path: [`window.navigator.geolocation`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/geolocation).
+
+`geolocation` has the following methods:
+
+* [`geolocation.getCurrentPosition(success, error, [options])`](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition) - gets the current position of the device
+  * `success` - callback function for success that takes a [`Position`](https://developer.mozilla.org/en-US/docs/Web/API/Position) object as its sole parameter.
+  * `error` - callback function for error that takes a [`PositionError`](https://developer.mozilla.org/en-US/docs/Web/API/PositionError) object as its sole parameter.
+  * `options` - optional [`PositionOptions`](https://developer.mozilla.org/en-US/docs/Web/API/PositionOptions) argument
+* [`geolocation.watchPosition(success, error, [options])`](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/watchPosition) - returns an long value as the id and invokes callback functions when the position changes.
+* [`geolocation.clearWatch(watchId)`](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/clearWatch) - removes the particular handler previously installed when using `watchPosition`
+
+TODO: Geolocation Example
+
 ---
 
 ## 1.5 Establish the scope of objects and variables

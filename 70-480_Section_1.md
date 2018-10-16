@@ -122,8 +122,8 @@ Javascript provides the means to modify the web page.  The Document Object Model
 * [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-src) - path to video
 * [`controls`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-controls) - displays video playback controls and volume
 
-<p data-height="313" data-theme-id="dark" data-slug-hash="pxdMxY" data-default-tab="html,result" data-user="rjannati" data-pen-title="Video Example" class="codepen">See the Pen <a href="https://codepen.io/rjannati/pen/pxdMxY/">Video Example</a> by Ruh Chauhan (<a href="https://codepen.io/rjannati">@rjannati</a>) on <a href="https://codepen.io">CodePen</a>.</p>
-<script async src="https://static.codepen.io/assets/embed/ei.js"></script>
+<p data-height="313" data-theme-id="dark" data-slug-hash="pxdMxY" data-default-tab="html,result" data-user="rjannati" data-pen-title="Video Example" class="codepen"> See the Pen <a href="https://codepen.io/rjannati/pen/pxdMxY/"> Video Example </a> by Ruh Chauhan (<a href="https://codepen.io/rjannati"> @rjannati </a> ) on <a href="https://codepen.io"> CodePen </a>. </p>
+ <script src="https://static.codepen.io/assets/embed/ei.js"></script>
 
 ##### Children
 

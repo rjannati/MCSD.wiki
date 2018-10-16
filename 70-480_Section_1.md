@@ -357,24 +357,106 @@ TODO: Shadow Example
   
 #### 1.2.3.10 Drawing Text
 
+Text can also be drawn in the canvas in the following manner:
+
+[`ctx.fillText(text, x, y, [maxWidth])`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillText) - Fills given text at the position (x,y) with an optional maximum width
+[`ctx.strokeText(text, x, y, [maxWidth])`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeText) - Strokes given text at the position (x,y) with an optional maximum width
+
+Text can be styled using the following properties on the context object:
+
+* [`ctx.font`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/font) - string that uses the same syntax as the css font property to set the text style.
+* [`ctx.textAlign`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textAlign) - set the text alignment with the following possible string values:
+  * `start` (default)
+  * `end`
+  * `left`
+  * `right`
+  * `center`
+* [`ctx.textBaseline`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/textBaseline) - baseline alignment setting with the following possible string values:
+  * `top`
+  * `hanging`
+  * `middle`
+  * `alphabetic` (default)
+  * `ideographic`
+  * `bottom`
+* [`ctx.direction`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/direction) - direction of text with the following possible string values:
+  * `ltr` - left to right (english, spanish)
+  * `rtl` (arabic, hebrew)
+  * `inherit` (default)
+
+TODO: Text Example
+
 #### 1.2.3.11 Drawing Images
 
+There is a two step process to drawing images on the `<canvas>`
+
+1. Get a reference to the HTML image, canvas, svg, or video.
+2. Draw the image using `ctx.drawImage(...)`.
+
+`ctx.drawImage(...)` has several variants:
+
+[`ctx.drawImage(image, x, y)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage) - draws the image at the specified (x,y) coordinate.
+[`ctx.drawImage(image, x, y, width, height)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage) - the image can be scaled to the specified width and height.
+[`ctx.drawImage(image, sx, sy, sWidth, sHeight, dx, dy, dWidth, dHeight)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage) - allows cropping ability and parameters are specified below:
+
+* `image` - the image to draw
+* `sx` - starting x value of the source image
+* `sy` - starting y value of the source image
+* `sWidth` - width of the source rectangle to crop
+* `sHeight` - height of the source rectangle to crop
+* `dx` - destination x coordinate value
+* `dy` - destination y coordinate value
+* `dWidth` - the value to scale the destination width
+* `dHeight` - the value to scale the destination height
+
+TODO: Image example
+
 ### 1.2.4  Implement SVG Graphics
+
+SVG is an xml based markup language to describing 2D vector graphics.
+
+SVG elements can have event handlers such as `onClick` and `onMouseOver`.
+
+TODO: SVG Example.
 
 ---
 
 ## 1.3 Apply styling to HTML elements programmatically
 
-1. Change the location of an element
-2. Apply a transform.
-3. Show and hide elements
+### 1.3.1 Change the location of an element
+
+### 1.3.2 Apply a transform
+
+### 1.3.3 Show and hide elements
 
 ---
 
 ## 1.4 Implement HTML5 APIs
 
-1. Implement Storage APIs
-2. Geolocation API
+### 1.4.1 Implement Storage APIs
+
+The Web Storage API allows you to store data items via JavaScript. [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/Storage)
+
+The browser provides two types of storage mechanisms.  A different storage object is used for each origin.
+
+* [`window.sessionStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) - gets cleared when the browser is closed for the current origin.
+* [`window.localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) - stored data is saved across browser sessions indefinitely for the current origin.
+
+[`Storage.length`](https://developer.mozilla.org/en-US/docs/Web/API/Storage/length) - read only property which gives the number of items stored.
+
+[`Storage.getItem(key)`](https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem) - returns item with the given key.  This is also equivalent to `localStorage[key]`
+
+[`Storage.setItem(key, value)`](https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem) - sets the storage for the given key value combination.  This is also equivalent to the following:
+
+* `localStorage[key] = value;`
+* `localStorage.key = value;`
+
+[`Storage.removeItem(key)`](https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem) - removes the item for the specified key.
+
+[`Storage.clear()`](https://developer.mozilla.org/en-US/docs/Web/API/Storage/clear) - clears the storage.
+
+TODO: Storage Example.
+
+### 1.4.2 Geolocation API
 
 ---
 

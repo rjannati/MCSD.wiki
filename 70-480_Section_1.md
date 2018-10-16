@@ -122,6 +122,9 @@ Javascript provides the means to modify the web page.  The Document Object Model
 * [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-src) - path to video
 * [`controls`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-controls) - displays video playback controls and volume
 
+<p data-height="313" data-theme-id="dark" data-slug-hash="pxdMxY" data-default-tab="html,result" data-user="rjannati" data-pen-title="Video Example" class="codepen">See the Pen <a href="https://codepen.io/rjannati/pen/pxdMxY/">Video Example</a> by Ruh Chauhan (<a href="https://codepen.io/rjannati">@rjannati</a>) on <a href="https://codepen.io">CodePen</a>.</p>
+<script async src="https://static.codepen.io/assets/embed/ei.js"></script>
+
 ##### Children
 
 Fallback content is displayed when video is not supported by the browser.
@@ -231,6 +234,20 @@ The `startAngle` and `endAngle` are in radians.  `antiClockwise` is an optional 
 `ctx.arcTo(x1, y1, x2, y2, radius)` - TODO: write an appropriate description.
 
 #### 1.2.3.3 Bezier and Quadratic Curves
+
+`ctx.quadraticCurveTo(cp1x, cp1y, x, y)` - draws a quadratic bezier curve from the current pen position to (x,y) specified by control point (cp1x, cp1y).
+
+`ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)` - Draws a cubic bezier curve from the current pen position to (x,y) given control points (cp1x, cp1y) and (cp2x, cp2y).
+
+`ctx.rect(x,y, width, height)` - creates a rectangle at (x, y) with given width and height.
+
+`ctx.closePath()` - Adds a straight line to the path going to the start of the subpath.
+
+`ctx.stroke()` - Draws the shape by stroking the outline.
+
+`ctx.fill()` - fills the path.  When calling fill, `ctx.closePath()` does not need to be called.
+
+TODO: PATH 2D OBJECTS
 
 #### 1.2.3.4 Applying Styles and Colors
 

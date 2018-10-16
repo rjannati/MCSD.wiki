@@ -113,12 +113,12 @@ Javascript provides the means to modify the web page.  The Document Object Model
 
 #### 1.2.2.1 Video
 
-`<video>`
+[`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video0)
 
 ##### Attributes
 
-`src` - path to video
-`controls` - displays video playback controls and volume
+* [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-src) - path to video
+* [`controls`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-controls) - displays video playback controls and volume
 
 ##### Children
 
@@ -172,6 +172,77 @@ srclang - language of subtitles
 It is essentially the same as the video element, but has no width and height attribute (no visual component) nor a poster attribute.
 
 ### 1.2.3  Implement HTML5 Canvas
+
+`<canvas>` is an element used to draw graphics in JavaScript.
+
+When no `width` and `height` is specified, the width and height will be 300 x 150 pixels.
+
+If renderings seem distorted, specify the width and height either by setting the HTML attributes, or manipulating the canvas via the DOM using JavaScript.
+
+`<canvas>` has fallback content; therefore, an ending tag is required.
+
+rendering context - used to create & manipulate content in a canvas. Typically, the context provides methods to draw.
+
+```JavaScript
+var canvas = document.getElementById('canvas');
+if(canvas.getContext) {
+    var ctx = canvas.getContext('2d');
+    //drawing code here...
+} else {
+    console.log('canvas is not supported by the browser');
+}
+```
+
+`<canvas>` by default, has a coordinate system where the top left corner is the origin (0,0).  The x-axis starts at the top left corner and increases as you move right.  The y-axis also starts at the top left corner and increases  as you move down.
+
+The origin can be translated to a different position.
+
+#### 1.2.3.1 Drawing Rectangles
+
+`ctx.fillRect(x, y, width, height)` - Creates a rectangle at the coordinate (x, y) with the specified width and height.
+
+`ctx.strokeRect(x, y, width, height)` - Creates a rectangle using the current stroke style.
+
+`ctx.clearRect(x, y, wicth, height)` - Sets all pixels in the rectangle defined to transparent black, erasing all content.
+
+#### 1.2.3.2 Drawing Paths
+
+Paths are a list of points that are connected.
+
+Steps to create paths:
+
+1. Create the path - `ctx.beginPath()`
+2. Use drawing commands
+3. Once path as been created, stroke or fill the path to render.
+
+`ctx.beginPath()` - starts a new path.
+
+##### 1.2.3.2.1 Path Methods
+
+`ctx.moveTo(x, y)` - Moves the pen to the specified coordinates.
+
+`ctx.lineTo(x, y)` - Draws a line from the current position to (x, y)
+
+`ctx.arc(x, y, radius, startAngle, endAngle, antiClockwise)` - draws an arc where (x,y) is the center.
+The `startAngle` and `endAngle` are in radians.  `antiClockwise` is an optional parameter where if true, then draws the arc counter clockwise.
+
+`ctx.arcTo(x1, y1, x2, y2, radius)` - TODO: write an appropriate description.
+
+#### 1.2.3.3 Bezier and Quadratic Curves
+
+#### 1.2.3.4 Applying Styles and Colors
+
+#### 1.2.3.5 Line Styles
+
+#### 1.2.3.6 Gradients
+
+#### 1.2.3.7 Patterns
+
+#### 1.2.3.8 Shadows
+
+#### 1.2.3.9 Drawing Text
+
+#### 1.2.3.10 Drawing Images
 
 ### 1.2.4  Implement SVG Graphics
 

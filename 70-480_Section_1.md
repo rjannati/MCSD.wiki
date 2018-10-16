@@ -122,7 +122,7 @@ Javascript provides the means to modify the web page.  The Document Object Model
 * [`src`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-src) - path to video
 * [`controls`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#attr-controls) - displays video playback controls and volume
 
-<p data-height="313" data-theme-id="dark" data-slug-hash="pxdMxY" data-default-tab="html,result" data-user="rjannati" data-pen-title="Video Example" class="codepen"> See the Pen <a href="https://codepen.io/rjannati/pen/pxdMxY/"> Video Example </a> by Ruh Chauhan (<a href="https://codepen.io/rjannati"> @rjannati </a> ) on <a href="https://codepen.io"> CodePen </a>. </p>
+<p data-height="313" data-theme-id="dark" data-slug-hash="pxdMxY" data-default-tab="html,result" data-user="rjannati" data-pen-title="Video Example" class="codepen"><a href="https://codepen.io/rjannati/pen/pxdMxY/"> Video Example </a></p>
  <script src="https://static.codepen.io/assets/embed/ei.js"></script>
 
 ##### Children
@@ -210,6 +210,8 @@ The origin can be translated to a different position.
 
 `ctx.clearRect(x, y, wicth, height)` - Sets all pixels in the rectangle defined to transparent black, erasing all content.
 
+`ctx.rect(x,y, width, height)` - creates a rectangle at (x, y) with given width and height.
+
 #### 1.2.3.2 Drawing Paths
 
 Paths are a list of points that are connected.
@@ -239,29 +241,123 @@ The `startAngle` and `endAngle` are in radians.  `antiClockwise` is an optional 
 
 `ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)` - Draws a cubic bezier curve from the current pen position to (x,y) given control points (cp1x, cp1y) and (cp2x, cp2y).
 
-`ctx.rect(x,y, width, height)` - creates a rectangle at (x, y) with given width and height.
-
 `ctx.closePath()` - Adds a straight line to the path going to the start of the subpath.
 
 `ctx.stroke()` - Draws the shape by stroking the outline.
 
 `ctx.fill()` - fills the path.  When calling fill, `ctx.closePath()` does not need to be called.
 
-TODO: PATH 2D OBJECTS
+#### 1.2.3.4 Path2D Objects
 
-#### 1.2.3.4 Applying Styles and Colors
+A `Path2D` object can be created where a reference of a path can be stored or can accept a svg path that can be drawn on the canvas.
 
-#### 1.2.3.5 Line Styles
+```JavaScript
+//Existing Path
+var path1 = new Path2D();
+path1.rect(10, 10, 100,100);
 
-#### 1.2.3.6 Gradients
+var path2 = new Path2D(path1);
+path2.moveTo(220, 60);
+path2.arc(170, 60, 50, 0, 2 * Math.PI);
 
-#### 1.2.3.7 Patterns
+ctx.stroke(path2);
 
-#### 1.2.3.8 Shadows
+//SVG Path
+var p = new Path2D('M10 10 h 80 v 80 h -80 Z');
+ctx.fill(p);
+```
 
-#### 1.2.3.9 Drawing Text
+#### 1.2.3.5 Applying Styles and Colors
 
-#### 1.2.3.10 Drawing Images
+There are two important properties
+
+* [`ctx.fillStyle`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillStyle)
+* [`ctx.strokeStyle`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeStyle)
+
+Both of these properties can be set to a string representing CSS color, gradient object, or a pattern according to the css specification.  The default value for both will be set to black (`#000000`).
+
+```JavaScript
+//css hex color
+ctx.fillStyle = '#cc0000';
+//rgb values
+ctx.fillStyle = 'rgba(255, 165, 0, 1)`;
+```
+Also [`globalAlpha`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalAlpha) or a global transparency can be set across the canvas.
+
+```JavaScript
+ctx.globalAlpha = 1.0 //range is 0.0 (fully transparent) to 1.0 (fully opaque)
+```
+
+#### 1.2.3.6 Line Styles
+
+Lines can be styled using the following properties:
+
+[`lineWidth`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineWidth) - set width of line in space units.
+
+[`lineCap`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap) - sets the appearance of the ends of lines.  Can be of the following values:
+
+* `butt`
+* `round`
+* `square`
+
+[`lineJoin`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) - sets the appearance of the corners where the lines meet.  Can be of the following values:
+
+* `bevel`
+* `round`
+* `miter`
+
+[`miterLimit`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/miterLimit) - determines how far the outside connection point can be placed from the inside connection point.
+
+[`ctx.getLineDash()`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getLineDash) - returns the dash patterns as an array of numbers.
+
+[`ctx.setLineDash()`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash) - sets the current line dash pattern where `segments` is an array of numbers specifing the dash pattern.
+
+#### 1.2.3.7 Gradients
+
+[`ctx.createLinearGradient(x1, y1, x2, y2)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createLinearGradient) - creates a linear gradient object with a starting point of (x1,y1) and ending point of (x2, y2).
+Returns a [`gradient`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasGradient) object.
+
+[`ctx.createRadialGradient(x1, y1, r1, x2, y2, r2)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createRadialGradient) - creates a radial gradient.
+Returns a [`gradient`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasGradient) object.
+
+[`gradient.addColorStop(offset, color)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasGradient/addColorStop) - adds a new stop defined by the `offset` and `color`.  
+`offset` - value between 0 and 1 and denotes the relative position of the color within the gradient.
+`color` - represents a CSS color string.
+
+The gradient can be applied by setting the `fillStyle` or `strokeStyle` to the gradient object.
+
+TODO: Gradient Example...
+
+#### 1.2.3.8 Patterns
+
+[`ctx.createPattern(image, type)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createPattern) - creates and returns a new canvas pattern object.  
+
+* `image` - can be HTML image, HTML video, another canvas.
+* `type` - specifies how to create the pattern with the following string values below:
+
+  * `repeat` - tiles image in both vertical and horizontal directions.
+  * `repeat-x` - tiles image horizontally
+  * `repeat-y` - tiles image vertically
+  * `no-repeat` - image is not tiled or repeated.  It is used only once.
+
+The pattern can be applied by setting the `fillStyle` or `strokeStyle` to the pattern object.
+
+TODO: Pattern Example
+
+#### 1.2.3.9 Shadows
+
+There are only four properties when setting shadows:
+
+* [`ctx.shadowOffsetX`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowOffsetX) - horizontal offset of shadow (float value)
+* [`ctx.shadowOffsetY`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowOffsetY) - vertical offset of shadow (float value)
+* [`ctx.shadowBlur`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowBlur) - indicates the size of the blurring effect.
+* [`ctx.shadowColor`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowColor) - css color value as a string that indicates the color of the shadow.
+
+TODO: Shadow Example
+  
+#### 1.2.3.10 Drawing Text
+
+#### 1.2.3.11 Drawing Images
 
 ### 1.2.4  Implement SVG Graphics
 

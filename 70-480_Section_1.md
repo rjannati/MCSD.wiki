@@ -44,7 +44,7 @@ HTML5 introduces a set of elements called semantic elements.  **Semantic element
 
 Below is a list of semantic elements introduced in HTML5
 
-<!--TODO:  Group these elements by function and provide examples in codepen. -->
+TODO:  Group these elements by function and provide examples in codepen.
 | Element                                                                                   | Description                                                                                                                          |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | [`<article>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)          | A complete self contained composition in a document, page, appication or site                                                        |
@@ -707,11 +707,88 @@ var p = new Person('Bob');
 #### 1.6.2.3. Creating an Object Using an Object Constructor
 
 ```JavaScript
+var person = new Object();
+person.name = 'Bob';
+```
 
+This is essentially the equivalent to 
+
+```JavaScript
+var person = {};
+person.name = 'Bob';
 ```
 
 #### 1.6.2.4. Creating an Object Using `Object.create()`
 
+```JavaScript
+var person = {
+    name: 'Bob',
+    age: 35
+}
+
+var newPerson = Object.create(person);
+```
+
+[TODO: Incorporate reference into this section.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create)
+
+#### 1.6.2.5. Prototypes
+
+**prototype** - Objects in JavaScript have a prototype object where inherited members (methods and properties) are defined.
+
+TODO: Summarize following link: <https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object_prototypes>
+
 ### 1.6.3. Inherit from an object
 
+Inheritance in JavaScript is acheieved via prototypical inheritance.  
+
+Lets take the following example:
+
+```JavaScript
+function Car(make, model, year) {
+    this.make = make;
+    this.model = model;
+    this.year = year;
+}
+
+Car.prototype.start = function() {
+    console.log('Car started.');
+}
+```
+
+Lets create another function constructor called SportsCar.  The example below will use the `Function.call()` method to inherit properties from the parent.
+
+```JavaScript
+
+function SportsCar(make, model, year, topSpeed) {
+    Car.call(this, make, model, year);
+    this.topSpeed = topSpeed;
+}
+
+```
+
+Unfortunately methods, such as `Car.start()` in this particular case, are not inherited by `SportsCar` using `Function.call()`
+
+In addittion to we must also do the following:
+
+```JavaScript
+// Set the prototype of SportsCar to that of Car
+SportsCar.prototype = Object.create(Car.prototype);
+// Set the prototype.constructor property to SportsCar.
+SportsCar.prototype.constructor = SportsCar;
+```
+
+<https://stackoverflow.com/questions/8453887/why-is-it-necessary-to-set-the-prototype-constructor>
+
+The `start()` method can be overridden in `SportsCar` by doing the following
+
+```JavaScript
+
+SportsCar.prototype.start = function() {
+    console.log('VROOM!');
+}
+
+```
+
 ### 1.6.4. Implement native methods and create custom methods
+
+TODO: Write this section up...

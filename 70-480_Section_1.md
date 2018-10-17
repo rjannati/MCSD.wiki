@@ -677,7 +677,40 @@ var txt = 'Hello World!';
 txt.indexOf('ell'); // <--- a wrapper object is of string is automatically created for txt.
 ```
 
-### 1.6.2. Create custom objects and custom properties for native objects using prototypes and functions
+### 1.6.2. Create Custom Objects and Custom Properties for Native Objects Using Prototypes and Functions
+
+#### 1.6.2.1. Creating an Object Using an Object Literal
+
+```JavaScript
+var book = {
+    isbn: "5555",
+    length: 520,
+    flipTo: function(page) {
+        console.log('flipping to page ', page);
+    }
+};
+```
+
+#### 1.6.2.2. Create an Object using a Constructor Function
+
+```JavaScript
+function Person(name) {
+    this.name = name;
+    this.greet() = function() {
+        console.log("Hello I am " + name);
+    }
+};
+
+var p = new Person('Bob');
+```
+
+#### 1.6.2.3. Creating an Object Using an Object Constructor
+
+```JavaScript
+
+```
+
+#### 1.6.2.4. Creating an Object Using `Object.create()`
 
 ### 1.6.3. Inherit from an object
 

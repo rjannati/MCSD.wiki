@@ -476,16 +476,209 @@ TODO: Geolocation Example
 
 ## 1.5 Establish the scope of objects and variables
 
-1. Define the lifetime of variables
-2. keep objects out of the global namespace
-3. use the “this” keyword to reference an object that fired an event
-4. scope variables locally and globally
+### 1.5.1. Define the lifetime of variables
+
+Declaring variables in JavaScript:
+
+```JavaScript
+    var x = 0.0;
+//  ^        ^
+//  |        |________________ variable initialization
+//  |________ variable declaration
+```
+
+Uninitialized variables have a value of `undefined`.
+
+TODO: Add Detail???  
+
+### 1.5.2. keep objects out of the global namespace
+
+The global namespace is where all the native JavaScript libraries "live".
+For example in the browser, the global namespace is `window`.  In NodeJS, it is `global`.
+
+It is best to avoid creating variables in the global namespace.
+
+There are two ways to do this:
+
+#### Create a Namespace Object
+
+```JavaScript
+var com = {};
+com.Bookstore = {};
+com.Bookstore.Book = {
+    title: 'A Tale of Two Cities',
+    genre: 'Fiction',
+    author: 'Charles Dickens'
+};
+
+```
+
+#### Use an IIFE
+
+An IIFE (pronounced iffy) is an immediately-invoked function expression.  As the name says, this function expression is executed immediately.
+
+It usually has the form of the following:
+
+```JavaScript
+//basic iife
+(function() {
+    /* Your code goes here... */
+})();
+
+//passing variables into the scope...
+(function(geoLocation, storage){
+
+    //Do work with geoLocation and storage parameters...
+
+})(window.navigator.geolocation, window.localStorage);
+
+```
+
+### 1.5.3. Use the “this” Keyword to Reference an Object That Fired an Event
+
+TODO: Format this section so the content is structured better...
+
+The `this` keyword can be a bit confusing and needs to be explained more thoroughly.  
+
+Global Context - `this` refers to the global object whether in strict mode or not.
+
+Function Context - value of `this` depends on how the function was called.
+
+Simple Call
+
+If not in strict mode, `this` refers to the global object.
+
+In strict mode, the value of `this` remains at whatever it was set to when entering the execution context.
+
+```Javascript
+
+function f2() {
+    "use strict";
+    return this;
+}
+
+var x = f2(); //the value of x is undefined.
+
+var y = window.f2(); ///the value of y is window.
+```
+
+To pass the value of `this` from one context to another, use `call` or `apply`
+
+`function.call(thisArg, arg1, arg2, ...)`
+
+* `thisArg` - the value of `this`
+* `arg1`, `arg2`, ... - arguments of the function.
+
+`call` returns the result of the calling function with the specified `thisArgs` and arguments.
+
+`function.apply(thisArg, argsArray)`
+
+* thisArg - the value of `this` provided to the function
+* argsArray = array specifing the arguments that should be passed to the function.
+
+`function.bind(thisArg, arg1, arg2, arg3, ...)`
+
+Returns a copy of the given function where `thisArg` is this and `argsX` are parameters passed to the function.
+The function returned is permanently bonded to the `thisArg`.
+
+Arrow Functions
+
+`this` retains the value of the enclosing lexical context's `this`.  In global code, `this` will be the global object.
+
+As an Object Method
+
+When a function is called as a method of an object, its `this` is set to the object the method is called on.
+
+```JavaScript
+var o = {
+    age: 37,
+    getAge: function() {
+        return this.age;
+    }
+};
+
+console.log(o.f()) //37
+```
+
+This behavior is not at all affected by how or where the function was defined.  The same notion holds true on the object's prototype chain.
+
+Also the same notion holds true with JavaScript getters and setters.
+
+As a Constructor
+
+When a function is used as a constructor, its `this` is bound to the new object being constructed.
+
+```JavaScript
+function MyObject() {
+    this.a = 37;
+}
+
+var o = new MyObject();
+o.a === 37; //true
+```
+
+As a DOM Event Handler
+
+When a function is used as an event handler, its `this` is set to the element the event fired from.
+
+```JavaScript
+//assume there is an element with id of 'testElement'
+function bluify(e) {
+    console.log('id of this: ', this.id) 
+    this.style.backgroundColor = '#a5d9f3';
+}
+
+var element = document.getElementById('testElement');
+element.addEventListener('click', bluify, false);
+
+//on the click event, the console will log 'testElement'
+```
+
+In an Inline Event Handler
+
+When the code is called from an inline event handler, its `this` is set to the DOM element on which the listener was placed.
+
+```HTML
+<button id='Hello' onClick='alert(this.id);'>
+Click Me
+</button>
+<!-- The alert should display the id with string 'Hello' -->
+```
+
+### 1.5.4. Scope Variables Locally and Globally
+
+TODO: summarize [this](https://toddmotto.com/everything-you-wanted-to-know-about-javascript-scope/)
 
 ---
 
 ## 1.6 Create and implement objects and methods
 
-1. Implement native objects
-2. Create custom objects and custom properties for native objects using prototypes and functions
-3. Inherit from an object
-4. Implement native methods and create custom methods
+TODO: format section
+
+### 1.6.1. Implement native objects
+
+Native objects are available to the developer directly through javascript.
+
+```JavaScript
+
+//static native object
+Math.sqrt(144);
+
+//instance of native object
+var arr = new Array(1, 2, 3, 4);
+```
+
+`new` - instructs the runtime to allocate a new object of the type specified.
+
+wrapper object - wraps up native types such as a string or number.  The runtime creates a wrapper object dynamically.
+
+```JavaScript
+var txt = 'Hello World!';
+txt.indexOf('ell'); // <--- a wrapper object is of string is automatically created for txt.
+```
+
+### 1.6.2. Create custom objects and custom properties for native objects using prototypes and functions
+
+### 1.6.3. Inherit from an object
+
+### 1.6.4. Implement native methods and create custom methods

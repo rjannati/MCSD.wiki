@@ -68,6 +68,8 @@ Semantic elements aids search engine optimization (SEO) as well as screen reader
 
 ### 1.1.2   Create a layout container in HTML
 
+TODO: Add example...
+
    ---
 
 ## 1.2 Write code that interacts with UI controls
@@ -115,7 +117,7 @@ Javascript provides the means to modify the web page.  The Document Object Model
 
 #### 1.2.2.1 Video
 
-[`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video0)
+[`<video>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video)
 
 ##### Attributes
 

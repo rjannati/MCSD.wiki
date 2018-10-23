@@ -626,7 +626,7 @@ When a function is used as an event handler, its `this` is set to the element th
 ```JavaScript
 //assume there is an element with id of 'testElement'
 function bluify(e) {
-    console.log('id of this: ', this.id) 
+    console.log('id of this: ', this.id)
     this.style.backgroundColor = '#a5d9f3';
 }
 
@@ -713,7 +713,7 @@ var person = new Object();
 person.name = 'Bob';
 ```
 
-This is essentially the equivalent to 
+This is essentially the equivalent to
 
 ```JavaScript
 var person = {};

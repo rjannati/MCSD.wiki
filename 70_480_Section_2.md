@@ -278,7 +278,26 @@ There are several ways to cancel an event:
 
 ```JavaScript
 
-TODO: add example...
+function simulateClick() {
+  // 1. Create the Event object
+  var event = new MouseEvent('click', {
+    view: window,
+    bubbles: true,
+    cancelable: true
+  });
+
+  // 2. Get the Element
+  var cb = document.getElementById('checkbox');
+
+  // 3. Send the Event
+  var cancelled = !cb.dispatchEvent(event);
+  if (cancelled) {
+    // A handler called preventDefault.
+    alert("cancelled");
+  } else {
+    // None of the handlers called preventDefault.
+    alert("not cancelled");
+  }
 
 ```
 
@@ -286,39 +305,190 @@ TODO: add example...
 
 #### 2.2.1.1. Change Events
 
+`'change'` - occurs when value in input element changes.
+
 #### 2.2.1.2. Focus Events
+
+* `'focus'` - raised when element receives focus
+* `'blur'` - raised when element loses focus
+* `'focusin'` - raised just before element receives focus
+* `'focusout'` - raised just before element loses focus
 
 #### 2.2.1.3. Keyboard Events
 
+* `'keydown'` - raised when key is pushed
+* `'keyup'` - raised when key is released
+* `'keypress'` - raised when key is completely pressed.
+
+The keyboard event raised emits a [`KeyboardEvent`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent)
+
 #### 2.2.1.4. Mouse Events
+
+* `'click'` - raised on a single click
+* `'dblclick'` - raised on a double click
+* `'mousedown'` - raised when mouse button is pressed down
+* `'mouseup'` - raised when mouse button is released
+* `'mouseover/mouseenter'` - moved onto element
+* `'mouseleave/mouseout'` - moved off element
+* `'mousemove'` - when mouse moves over element
+
+The mouse events emit a [`MouseEvent`](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent)
 
 #### 2.2.1.5. Drag and Drop
 
+##### Events
+
+* `'drag'` - fired when element or text selection is being dragged
+* `'dragend'` - fired when a drag operation is being ended.
+* `'dragenter'` - fired when a drag element enters a valid drop target
+* `'dragexit'` - fired when an element is no longer the drag operation's immediate selection target
+* `'dragleave'` - fired when an element leaves a valid drop target
+* `'dragover'` - fired when an element is being dragged over a valid drop target
+* `'dragstart'` - fired when a user starts dragging an element
+* `'drop'` - fired when an element is dropped on a valid target
+
+//TODO: outline steps of drag and drop operation
+
+//TODO: create example
+
 #### 2.2.1.6 Creating Custom Events
+
+Events can be created as such:
+
+```JavaScript
+
+var evt = new Event('myevent');
+
+element.addEventListener('myevent', function(e) { ... }, false);
+
+element.dispatchEvent(event);
+
+```
+
+To add more data to the event object, a [`Custom`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent) object needs to be created.
+
+```JavaScript
+
+var myEvent = new CustomEvent("ajaxpost", { detail: {success: true}, bubbles = false});
+
+```
+
+See also <https://developer.mozilla.org/en-US/docs/Web/Guide/Events/Creating_and_triggering_events>
 
 ### 2.2.2. Declare and Handle Bubbled Events
 
+TODO:
+
 ### 2.2.3. Handle an Event by Using an Anonymous Function
+
+TODO:
 
 ## 2.3. Implement Exception Handling
 
 ### 2.3.1. Set and respond to error codes
 
+TODO:
+
 ### 2.3.2. Throw an Exception
+
+`throw` - just about anything can be thrown, but there are error types.
+
+[`Error`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
+
+
 
 ### 2.3.3. Request for Null Checks
 
+Checking for nulls involves the use of if statements to check if an object is null.
+
+```JavaScript
+
+if(response === null) {
+    throw new Error('Response not received.');
+}
+
+```
+
 ### 2.3.4. Implement `try` `catch` `finally` blocks
+
+`try` - the block containing statements to be error handled
+`catch` - the block where errors that may occur in the `try` block are handled.
+`finally` - the block where statements are always executed whether an exeception was thrown or not.
+
+```JavaScript
+
+try {
+    saveModelToTheServer(model);
+}
+catch(e) {
+    console.log('An error occurred.');
+}
+finally {
+    console.log('wrapping up operations');
+    wrapUp();
+}
+
+```
 
 ## 2.4. Implement Asynchronous Programming
 
-### 2.4.1. Receive messages from the HTML5 WebSocket API
+### 2.4.1. Implement a Callback by Using Anonymous Functions
 
-### 2.4.2. Use JQuery to Make an AJAX Call
+A callback is a design pattern where a function or method is passed as a parameter of another function so that it can be executed asynchronously.
 
-### 2.4.3. Wire up an Event
+```JavaScript
 
-### 2.4.4. Implement a Callback by Using Anonymous Functions
+function successOperation(position) {
+    console.log("Your position is: (" + position.coords.latitude + ', ' + position.coords.longitude + ')');
+}
+
+function errorOperation(error) {
+    console.log('An error occured: ' + error.code + ' - ' + error.message);
+}
+
+window.navigator.geolocation.getCurrentPosition(successOperation, errorOperation);
+
+```
+
+The above example is fairly simple or trivial.  However, things can get quite hairy if the callback function requires another callback.  
+
+```JavaScript
+
+doSomething(function(result) {
+  doSomethingElse(result, function(newResult) {
+    doThirdThing(newResult, function(finalResult) {
+      console.log('Got the final result: ' + finalResult);
+    }, failureCallback);
+  }, failureCallback);
+}, failureCallback);
+
+```
+
+Promises help alleviate this nested mess of callbacks.
+
+### 2.4.2. Promises
+
+TODO: Write Summary
+
+### 2.4.3. `async/await` Programming
+
+TODO: Write Summary
+
+### 2.4.4. Receive messages from the HTML5 WebSocket API
+
+The [`WebSocket`](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) API allows two way interactive communication between the browser and server.  
+
+```JavaScript
+
+//TODO:
+
+```
+
+### 2.4.5. Use JQuery to Make an AJAX Call
+
+
+
+### 2.4.6. Wire up an Event
 
 ### 2.4.5 Handle the `"this"` Pointer
 

@@ -484,19 +484,20 @@ Example: <https://codepen.io/rjannati/pen/qJzQwR>
 
 [JQuery](https://www.jquery.com) is a cross browser JavaScript library that provides numerous functions.  It allows for the manipulation of the DOM, string and collection utilities, animation, its own implementation of promises, as well as provide a means to make AJAX calls.
 
-[`JQuery.ajax(url [, settings])`](https://api.jquery.com/jQuery.ajax/) or `JQuery.ajax([settings])` 
+[`JQuery.ajax(url [, settings])`](https://api.jquery.com/jQuery.ajax/) or `JQuery.ajax([settings])`
 
 * `url` - the string of the url to where the http request is sent.
 * `settings` - settings is an optional argument of type object with the following object keys available.  A full list of the object keys can be obtained at <https://api.jquery.com/jQuery.ajax/>
 
 ```JavaScript
 
-var setttings =
+var settings =
 {
     // callback function when the request finishes and executes regardless of success or error.
-    complete: function() {}, 
-    
-    // can be an object, string or array.  Object must be a simple JavaScript object.  If the request is a GET, then it is converted into a query string.
+    complete: function() {},
+
+    // Can be an object, string or array.  Object must be a simple JavaScript object.  
+    // If the request is a GET, then it is converted into a query string.
     data: {foo: 'bar' },
 
     // type of data that you are expecting back from the server.
@@ -520,13 +521,57 @@ var setttings =
 
 ```
 
-One thing to note is that `jQuery.ajax()` implements the jQuery promise interface.  As of jQuery 3.0, the callback functions defined in the settings are deprecated and the promise interface should be used.
+One thing to note is that `jQuery.ajax()` implements the jQuery promise interface.  As of jQuery 3.0, the callback functions defined in the settings are deprecated and the promise interface should be used.  
 
-TODO: jQuery ajax example...
+Example: <https://codepen.io/rjannati/pen/KrPOWJ>
 
-### 2.4.6. Wire up an Event
+### 2.4.6. Wire up an Event (jQuery)
 
-### 2.4.5 Handle the `"this"` Pointer
+Wiring up an event in jQuery is fairly easy.  There are several ways to accomplish this.
+
+To Attach an an event handler to an element, a reference to the element must be obtained.  JQuery has its own
+method of selecting elements using the CSS selector syntax similar to `document.querySelector(...)`.A [jQuery](https://learn.jquery.com/using-jquery-core/jquery-object/) object will be returned that may or may not contain a collection of multiple elements depending on the selector used.  The [jQuery](https://learn.jquery.com/using-jquery-core/jquery-object/) object provides methods that operate against the query selector criteria.
+
+``` JavaScript
+
+//using jQuery.on
+$('#my-element').on('click', function(e) {
+    console.log('"my-element" was clicked.);
+});
+
+//shortcut method of above example.
+$('#my-element').click(function(e) {
+    console.log('"my-element" was clicked.);
+});
+
+```
+
+In the latter way of attaching the event handler, there is usually a shortcut method to add the event handler that has the same name as the event (`.keyup()`, `.keydown()`, `.keypress()`, etc).  See: <https://api.jquery.com/category/events/>.
+
+
+### 2.4.5 Handle the `"this"` Pointer (jQuery)
+
+When selecting items in the DOM using jQuery, the `$(this)` expression in jQuery refers to the object or objects found by the selector.
+
+```JavaScript
+
+//Example 1
+$('#messageContainer').on('click', function() {
+
+    //$(this) refers to $('#messageContainer') or the element with id of 'messageContainer'
+    $(this).addClass('clicked-message-container-style');
+});
+
+//Example 2
+$('#messageContainer').on('click', function() {
+
+    $('.messages').each(function() {
+        //$(this) refers to all elements with css class of 'messages'
+        $(this).css('background-color', 'green');
+    });
+});
+
+```
 
 ## 2.5. Create a Web Worker Process
 

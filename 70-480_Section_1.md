@@ -45,9 +45,10 @@ HTML5 introduces a set of elements called semantic elements.  **Semantic element
 Below is a list of semantic elements introduced in HTML5
 
 TODO:  Group these elements by function and provide examples in codepen.
-| Element                                                                                   | Description                                                                                                                          |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [`<article>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)          | A complete self contained composition in a document, page, appication or site                                                        |
+
+| Element                                                                                   | Description
+| ----------------------------------------------------------------------------------------- | ------------ |
+| [`<article>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)          | A complete self contained composition in a document, page, appication or site|
 | [`<aside>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside)              | Section of a page that is tangentially related to the content of the parenting sectioning content                                    |
 | [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details)          | Interactive element taht is collapsible which provides detail information.  Also see the `<summary>` element.                        |
 | [`<figcaption>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figcaption)    | caption for figure element.                                                                                                          |

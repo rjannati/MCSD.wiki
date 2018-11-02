@@ -478,15 +478,51 @@ TODO: Write Summary
 
 The [`WebSocket`](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) API allows two way interactive communication between the browser and server.  
 
-```JavaScript
-
-//TODO:
-
-```
+Example: <https://codepen.io/rjannati/pen/qJzQwR>
 
 ### 2.4.5. Use JQuery to Make an AJAX Call
 
+[JQuery](https://www.jquery.com) is a cross browser JavaScript library that provides numerous functions.  It allows for the manipulation of the DOM, string and collection utilities, animation, its own implementation of promises, as well as provide a means to make AJAX calls.
 
+[`JQuery.ajax(url [, settings])`](https://api.jquery.com/jQuery.ajax/) or `JQuery.ajax([settings])` 
+
+* `url` - the string of the url to where the http request is sent.
+* `settings` - settings is an optional argument of type object with the following object keys available.  A full list of the object keys can be obtained at <https://api.jquery.com/jQuery.ajax/>
+
+```JavaScript
+
+var setttings =
+{
+    // callback function when the request finishes and executes regardless of success or error.
+    complete: function() {}, 
+    
+    // can be an object, string or array.  Object must be a simple JavaScript object.  If the request is a GET, then it is converted into a query string.
+    data: {foo: 'bar' },
+
+    // type of data that you are expecting back from the server.
+    dataType: 'json',
+
+    //callback function when an error occurs.
+    error: function(jqXHR, textStatus, errorThrown) {},
+
+    //headers to add to the request.  This is a simple object.
+    headers: { authorization: 'foo'},
+
+    ///the HTTP method to use for the request ('GET', 'POST', 'PUT', 'DELETE') which is a string.
+    method: 'POST',
+
+    //callback function that is executed when the response is successful.
+    success: function(data, textStatus, jqXHR) {},
+
+    //the url to which the request is sent.
+    url: 'http://foo.com/update/'
+};
+
+```
+
+One thing to note is that `jQuery.ajax()` implements the jQuery promise interface.  As of jQuery 3.0, the callback functions defined in the settings are deprecated and the promise interface should be used.
+
+TODO: jQuery ajax example...
 
 ### 2.4.6. Wire up an Event
 

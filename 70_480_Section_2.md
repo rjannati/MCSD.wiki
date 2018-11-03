@@ -525,7 +525,7 @@ One thing to note is that `jQuery.ajax()` implements the jQuery promise interfac
 
 Example: <https://codepen.io/rjannati/pen/KrPOWJ>
 
-### 2.4.6. Wire up an Event (jQuery)
+### 2.4.5. Wire up an Event (jQuery)
 
 Wiring up an event in jQuery is fairly easy.  There are several ways to accomplish this.
 
@@ -549,7 +549,7 @@ $('#my-element').click(function(e) {
 In the latter way of attaching the event handler, there is usually a shortcut method to add the event handler that has the same name as the event (`.keyup()`, `.keydown()`, `.keypress()`, etc).  See: <https://api.jquery.com/category/events/>.
 
 
-### 2.4.5 Handle the `"this"` Pointer (jQuery)
+### 2.4.6 Handle the `"this"` Pointer (jQuery)
 
 When selecting items in the DOM using jQuery, the `$(this)` expression in jQuery refers to the object or objects found by the selector.
 
@@ -557,7 +557,6 @@ When selecting items in the DOM using jQuery, the `$(this)` expression in jQuery
 
 //Example 1
 $('#messageContainer').on('click', function() {
-
     //$(this) refers to $('#messageContainer') or the element with id of 'messageContainer'
     $(this).addClass('clicked-message-container-style');
 });
@@ -575,10 +574,23 @@ $('#messageContainer').on('click', function() {
 
 ## 2.5. Create a Web Worker Process
 
+JavaScript has a single threaded environment.  Web Workers allow for multithreading in that environment. There are two types of Web Workers.  One is a dedicated worker, and the other is shared.  The shared web worker will be covered later.
+
 ### 2.5.1. Start and Stop a Web Worker
+
+A web worker can be created by calling the `Worker` constructor on the global object.
+
+[`Worker(scriptURL [, options])`](https://developer.mozilla.org/en-US/docs/Web/API/Worker) - creates a web worker.
+
+* `scriptURL` - url of the script the worker will execute.
+* `options` - option properties for the web worker.
+
+
 
 ### 2.5.2. Pass Data to a Web Worker
 
 ### 2.5.3. Configure Timeouts and Intervals on the Web Worker
 
 ### 2.5.4. Limitations of a Web Worker
+
+### 2.5.5. Shared Web Workers

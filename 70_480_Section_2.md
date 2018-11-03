@@ -536,12 +536,12 @@ method of selecting elements using the CSS selector syntax similar to `document.
 
 //using jQuery.on
 $('#my-element').on('click', function(e) {
-    console.log('"my-element" was clicked.);
+    console.log('"my-element" was clicked.');
 });
 
 //shortcut method of above example.
 $('#my-element').click(function(e) {
-    console.log('"my-element" was clicked.);
+    console.log('"my-element" was clicked.');
 });
 
 ```

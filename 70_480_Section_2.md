@@ -576,8 +576,6 @@ $('#messageContainer').on('click', function() {
 
 JavaScript has a single threaded environment.  Web Workers allow for multithreading in that environment. There are two types of Web Workers.  One is a dedicated worker, and the other is shared.  The shared web worker will be covered later.
 
-### 2.5.1. Start and Stop a Web Worker
-
 A web worker can be created by calling the `Worker` constructor on the global object.
 
 [`Worker(scriptURL [, options])`](https://developer.mozilla.org/en-US/docs/Web/API/Worker) - creates a web worker.
@@ -585,7 +583,11 @@ A web worker can be created by calling the `Worker` constructor on the global ob
 * `scriptURL` - url of the script the worker will execute.
 * `options` - option properties for the web worker.
 
+### The Web Worker Script
 
+### 2.5.1. Start and Stop a Web Worker
+
+Once a web worker has been instantiated, it can be started by calling the `postMessage()` method on the object.
 
 ### 2.5.2. Pass Data to a Web Worker
 

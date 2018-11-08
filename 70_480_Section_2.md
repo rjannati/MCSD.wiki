@@ -583,16 +583,40 @@ A web worker can be created by calling the `Worker` constructor on the global ob
 * `scriptURL` - url of the script the worker will execute.
 * `options` - option properties for the web worker.
 
-### The Web Worker Script
-
 ### 2.5.1. Start and Stop a Web Worker
 
-Once a web worker has been instantiated, it can be started by calling the `postMessage()` method on the object.
+Once a web worker has been instantiated, it can be started by calling the `postMessage()` method.
+
+To stop a web worker, it can be done in two ways.  
+
+1. From the client code, call `worker.terminate()`
+
+2. From the worker itself, call `close()` on the global scope.
 
 ### 2.5.2. Pass Data to a Web Worker
 
+#### From Client to Worker
+
+To send a message to the Worker, call `postMessage()` method on the worker object by passing an object that can be serialized (no methods in the object).
+
+To receive a message from the Worker, the `'message' or worker.onmessage` event must be handled.  
+
+#### From Worker to Client
+
+To send a message to the client, call the `postMessage` function on the global scope of the worker.
+
+To receive a message from the client, the `'message' or worker.onmessage` event must be handled.  
+
 ### 2.5.3. Configure Timeouts and Intervals on the Web Worker
+
+The methods `setTimeout` and `setInterval` can be used to send messages to the web worker and back to the client.  
 
 ### 2.5.4. Limitations of a Web Worker
 
+1. No access to the DOM
+2. Can only send messages that are of type string or serializable.  Objects with methods cannot be sent using `postMessage()`
+3. There is no limit to how many web workers can be created, but it is the programmer's responsibility to ensure effective use of system resources.
+
 ### 2.5.5. Shared Web Workers
+
+TODO:

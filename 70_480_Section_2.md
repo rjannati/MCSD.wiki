@@ -605,7 +605,7 @@ To receive a message from the Worker, the `'message' or worker.onmessage` event 
 
 To send a message to the client, call the `postMessage` function on the global scope of the worker.
 
-To receive a message from the client, the `'message' or worker.onmessage` event must be handled.  
+To receive a message from the client, the `'message' or worker.onmessage` event must be handled on the global scope.  
 
 ### 2.5.3. Configure Timeouts and Intervals on the Web Worker
 

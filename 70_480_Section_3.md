@@ -129,9 +129,91 @@ A complete list can be found at the following url: <https://developer.mozilla.or
 
 ### 3.2.1. Evaluate a Regular Expression to Validate the Input Format
 
+A regular expression defines a pattern to match text within a string.
+
+#### Creating a Regular Expression
+
+A regular expression in JavaScript can be created in two ways:
+
+1. Literal - this should be used when the regular expression is constant.
+2. Creating a [`RegExp`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) object
+
+```JavaScript
+
+//creating a regular expression that matches 'abc'
+
+var regex1 = /abc/; //literal version
+
+var regex2 = new RegExp('abc');
+
+```
+
+#### Regular Exprssion Pattern Syntax
+
+<https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions#Writing_a_regular_expression_pattern>
+
+A pattern is composed of either literal or special characters/symbols to match or test text.
+
+An example of a literal character is the actual character itself.  
+
+Here are some special characters/symbols:
+
+| Symbol   | Description                                                                                                                                                                   |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `^`      | Indicates the beginning of a string                                                                                                                                           |
+| `$`      | Indicates the end of a string                                                                                                                                                 |
+| `.`      | Matches any character                                                                                                                                                         |
+| `\`      | Escape character indicator.  `$` matches the end of a string where as `\$` matches the dollar sign character.                                                                 |
+| `*`      | Matches the preceding character zero or more times.                                                                                                                           |
+| `+`      | Matches the preceding character or expression one or more times.                                                                                                              |
+| `?`      | Matches the preceding expression zero or one times.                                                                                                                           |
+| `[]`     | The contents inside the brackets matches a character set.  So `[A-Z]` matches all uppercase letters from A to Z.  Likewise `[a-z]` matches all lowercase letters from a to z. |
+| `[^]`    | Negation of character set.                                                                                                                                                    |
+| `{n}`    | Matches exactly `n` occurrences of the preceeding expression.                                                                                                                 |
+| `{n,}`   | Matches at least `n` occurrences of the preceeding expression.                                                                                                                |
+| `{n, m}` | Matches at least `n` occurrences and not more than `m` occurrences of the preceeding expression.                                                                              |
+| `\d`     | Matches a digit                                                                                                                                                               |
+| `\s`     | Matches whitespace characters                                                                                                                                                 |
+| `\w`     | Matches any alpha numeric character including the underscore                                                                                                                  |
+
+So for example, to match a US zip code a regex can be constructed as such `var zipCodeRegex = /\d{5}/;`.
+
+#### Methods That Use Regular Expressions
+
+| Method                                                                                                                                  | Description                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [`RegExp.exec(str: string)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec)              | Returns an array of matches against `str` against the regular expression.              |
+| [`RegExp.test(str: string)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test)              | Returns true or false if the string matches against the regular expression.            |
+| [`String.match(regex: RegExp)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match)          | Returns an array of the matched string.  Returns null if no matches were found.        |
+| [`String.search(regex: RegExp)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/search)        | Returns the index of the first match given the regular expression.                     |
+| [`String.replace(regex, replacement)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace) | returns a string with the replacement where the regular expression was matched.        |
+| [`String.split(regex| string)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split)          | Returns an array of the split string split where a regular expression match was found. |
+
 ### 3.2.2. Validate for the Right Kind of Data Type by Using Built-In Functions
 
+`isFinite(expression)` - check if Expression is a number
+`isNaN(expression)` - check if Expression is not a number
+
 ### 3.2.3. Prevent Code Injection
+
+1. Prevent user input to inject JavaScript to be entered.
+2. Prevent the use of the `eval()` function and not allow it to be called.
+3. HTML Encode input if needed.
+4. If using `<iframe>`, utilize the sandbox attribute to restrict what the iframe can do.  It can be a possible attack vector.
+
+Possible `<iframe> sandbox` Attribute Values
+
+A combination of these string tokens can be used in the sandbox attribute to specify the security restrictions on the `<iframe>`
+
+| Attribute                | Description                                                              |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `allow-forms`            | Allows the iframe to submit forms.                                       |
+| `allow-modals`           | Allows the iframe to open modal windows.                                 |
+| `allow-orientation-lock` | Allows the iframe to disable the ability to lock the screen orientation  |
+| `allow-popups`           | Allow popups from the iframe                                             |
+| `allow-same-origin`      | Allows the content in the iframe to be treated as the same origin.       |
+| `allow-scripts`          | Allows the iframe to run scripts.  If not defined, scripts will not run. |
+| `allow-top-navigation`   | The frame can load content from the containing document.                 |
 
 ## 3.3 Consume Data
 

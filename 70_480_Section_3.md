@@ -217,24 +217,183 @@ A combination of these string tokens can be used in the sandbox attribute to spe
 
 ## 3.3 Consume Data
 
-### 3.3.1. Consume JSON and XML Data
+### 3.3.1. Load Data or Get Data From Other Sources By Using `XMLHttpRequest`
 
-### 3.3.2. Retrieve Data by Using Web Services
+The [`XMLHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) object allows for making asynchronous HTTP requests from javascript without refreshing the browser.  This a core part of AJAX (Asynchronous JavaScript And XML).
 
-### 3.3.3. Load Data or Get Data From Other Sources By Using XMLHTTPRequest
+#### Basics of Using `XMLHttpRequest`
+
+1. Create the `XMLHttpRequest` object
+2. Set the `XMLHttpRequest.onreadystatechange` property.
+3. Call `XMLHttpRequest.open()` to initialize the request.
+4. Call `XMLHttpReqeust.send()` to send the request.
+
+```JavaScript
+
+    function myReadyStateChange() {
+        if (xhRequest.readyState === 4 && xhRequest.status === 200) {
+            var ajaxOutput = document.getElementById("ajax-output");
+            ajaxOutput.innerText = xhRequest.responseText;
+        }
+    }
+
+    var xhRequest = new XMLHttpRequest();
+    xhRequest.onreadystatechange = myReadyStateChange;
+    xhRequest.open("GET", "https://api.icndb.com/jokes/random");
+    xhRequest.send();
+
+```
+
+#### `XMLHttpRequest` Properties
+
+| Property                                                                                                                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`XMLHttpRequest.onreadystatechange`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/onreadystatechange) | event handler that is called whenever `readystate` changes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| [`XMLHttpRequest.readystate`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/readyState)                 | indicates the status of the request and can be of the following numerical values:<br/><ul><li>UNSENT (0) - `open()` not called</li><li>OPENED (1) - `open()` has been called</li><li>HEADERS_RECEIVED (2) - `send()` has been called and headers and status are available.</li><li>LOADING (3) - Downloading the response</li><li>DONE (4) - Completed operation</li></ul>                                                                                                                                                                                         |
+| [`XMLHttpRequest.response`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/response)                     | returns the response body content.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| [`XMLHttpRequest.responseText`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseText)             | returns the text received from the server                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| [`XMLHttpRequest.responseXML`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseXML)               | if the response is XML or HTML, then a `Document` object will be returned that can be parsed                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| [`XMLHttpRequest.responseType`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType)             | the enumerated string value of the type of response received from the server.  The values can be of the following:<br/><ul><li><code>""</code> (empty string) - same as `text`</li><li><code>"arraybuffer"</code> - JavaScript array buffer containing binary data</li><li><code>"blob"</code> - binary data containing `Blob` data</li><li><code>"document"</code> - response is either HTML or XML</li><li><code>"json"</code> - response is a javascript object created by parsing the received json.</li><li><code>"text"</code> - plain text string.</li><ul> |
+| [`XMLHttpRequest.status`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/status)                         | returns the HTTP status code (200: OK, 401: Unauthorized, 500: Server error, etc.)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| [`XMLHttpRequest.timeout`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/timeout)                       | get or set the timeout in milliseconds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+#### `XMLHttpRequest` Methods
+
+| Method                                                                                                                                                                  | Description                                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [`XMLHttpRequest.abort()`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/abort)                                                                       | Aborts the request and the the `status` is set to zero.                                                                             |
+| [`XMLHttpRequest.getAllResponseHeaders()`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/getAllResponseHeaders)                                       | returns all response headers received separated by a new line as a string.                                                          |
+| [`XMLHttpRequest.getResponseHeader(headerName: string)`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/getResponseHeader)                             | returns the value of the response header name parameter                                                                             |
+| [`XMLHttpRequest.open(method:string, url:string[, async:boolean, user:string, password:string])`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/open) | Initiates the request object.                                                                                                       |
+| [`XMLHttpRequest.overrideMimeType(mimeType:string)`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/overrideMimeType)                                  | overrides a mime type returned by the server.  Must be called before calling `send()`.                                              |
+| [`XMLHttpRequest.send(body: string)`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/send)                                                             | Sends the request to the server.  Body is the content to be set to the server.  You can set the body when doing a `POST` operation. |
+| [`XMLHttpRequest.setRequestHeader(headerName, value)`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/setRequestHeader)                                | Sets a request header when making a request.  This should be called before calling `send()`.                                        |
+
+### 3.3.2. Consume JSON and XML Data
+
+JSON and XML are the two ways to consume data using Web or REST services.
+
+### 3.3.3. Retrieve Data by Using Web Services
+
+If you have control over your web services, then you can control the response.  If you don't, such as in the case of using a 3rd party api, then you need to conform to the responses sent by that 3rd party api.
 
 ## 3.4 Serialize, Deserialize, and Transmit Data
 
 ### 3.4.1. Handle Binary Data
 
+#### `ArrayBuffer`
+
+//TODO:
+
+#### `Blob`
+
+//TODO:
+
 ### 3.4.2. Handle Text Data Such as JSON and XML
+
+#### JSON
+
+To parse a json string, `JSON.parse(string)` will return a JavaScript object of the json string.
+
+To serialize a JavaScript object to a json string, call `JSON.stringify(myObject)`.
+
+#### XML
+
+##### Parsing XML
+
+To parse XML, this can be done in the following ways:
+
+1. If making an `XMLHttpRequest` and the expected response is XML, the `XMLHttpRequest.responseXML` returns a `Document` object where the nodes can be traversed.
+2. [`DOMParser`](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser) can be used to parse an xml string manually.
+
+```JavaScript
+
+var parser = new DOMParser();
+
+var xmlDoc = parser.parseFromString(stringXml, "application/xml");
+
+```
+
+##### Serializing XML
+
+There are also two ways to serialize XML.
+
+###### `XMLSerializer`
+
+The [`XMLSerializer`](https://developer.mozilla.org/en-US/docs/Web/API/XMLSerializer) can be utilized to serialize a document object to a string.
+
+An xml document can be created by creating a [DOM tree](https://developer.mozilla.org/en-US/docs/Web/API/Document_object_model/How_to_create_a_DOM_tree).
+
+Once a DOM tree is created, The xml serializer can be invoked in the following manner:
+
+```JavaScript
+
+var serializer = new XMLSerializer();
+var xmlAsString = serializer.serializeToString(document);
+
+```
+
+###### `innerHTML` and `outerHTML` properties
+
+Alternatively, the serialized xml can be obtained by getting the `innerHTML` and `outerHTML` properties on the document or element.
+
+* `innerHTML` - returns just the serialized descendants of the node
+* `outerHTML` - returns the serialized node/element/document and its descendants.
+
+See also:
+[Creating an XML Document](https://stackoverflow.com/questions/14340894/create-xml-in-javascript)
 
 ### 3.4.3. Implement the JQuery Serialize Method
 
+[`jQuery.serialize`](https://api.jquery.com/serialize/) - this method encodes a form or form control and url encodes the values entered.
+
+There are several caveats to using this:
+
+1. Each form control should have a name property.
+2. Values from checkboxes and radio buttons will only be serialized if checked.
+
+Example:
+
+```HTML
+    <!-- Assume JQuery has been loaded -->
+
+    <form id="my-form">
+        <label>
+        First Name:
+        <input name="firstName" type="text">
+        </label>
+        <label>
+        Last Name:
+        <input name="lastName" type="text">
+        </label>
+        <input type="submit">
+    </form>
+    <script type="text/javascript">
+        //Assume value of firstName input is "Bruce" and lastName input is "Wayne"
+
+        $('#my-form').submit(function() {
+            console.log($(this).serialize()); // will output "firstName=Bruce&lastName=Wayne"
+        })
+    </script>
+```
+
 ### 3.4.4. Handle Web Forms With Form.Submit
+
+The [`HTMLFormElement.submit`](https://developer.mozilla.org/en-US/docs/Web/Events/submit) event can be handled so that an AJAX call can be made using `XMLHTTPRequest` or `jQuery.ajax()` to send the form data to the server so that the page will not reload on submission.
 
 ### 3.4.5. Parse Data
 
-### 3.4.6. Send Data by Using XMLHTTPRequest
+This has already been covered.
+
+### 3.4.6. Send Data by Using XMLHttpRequest
+
+This has already been covered.
 
 ### 3.4.7. Sanitize Input By Using URI/form Encoding
+
+* `encodeURI(string)` - URL encodes a string but does not encode certain characters that are reserved to formulate a URL.
+* `encodeURIComponent(string)`- URL encodes a string and also encodes the reserved characters.
+
+For reference, the reserved url characters are the following:
+
+`A-Z a-z 0-9 ; , / ? : @ & = + $ - _ . ! ~ * ' ( ) #`

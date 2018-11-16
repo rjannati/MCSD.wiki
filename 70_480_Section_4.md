@@ -491,6 +491,46 @@ A box of type `inline-block` flows with the document and other inline elements a
 
 ## 4.2. Styling Text
 
+### 4.2.1. Fundamental Text and Font Styling
+
+#### Fonts
+
+##### `color`
+
+[`color`](https://developer.mozilla.org/en-US/docs/Web/CSS/color) - specifies the color of either the foreground or text.
+
+##### `font-family`
+
+##### `font-size`
+
+##### `font-style`
+
+##### `font-weight`
+
+##### `text-transform`
+
+##### `text-decoration`
+
+##### `text-shadow`
+
+##### `font` shorthand property
+
+#### Text Layout Styles
+
+##### `text-align`
+
+##### `line-height`
+
+##### `letter-spacing`
+
+##### `word-spacing`
+
+### 4.2.2. Styling Lists
+
+### 4.2.3. Styling Links
+
+### 4.2.4. Web Fonts 
+
 ## 4.3. Styling Boxes
 
 ## 4.4. Adaptive UI

@@ -426,7 +426,7 @@ NOTE: The content box is the area in which content is displayed.
 
 ##### Overflow
 
-[`overflow`](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow), `overflow-x`, `overflow-y` are properties that handle how the content is displayed if the content does not fit inside the box. 
+[`overflow`](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow), `overflow-x`, `overflow-y` are properties that handle how the content is displayed if the content does not fit inside the box.
 
 It can have the following values:
 
@@ -453,6 +453,7 @@ It can have the following values:
 * According to the spec, outlines do not have to be rectangular.
 
 `outline` syntax
+
 ```CSS
 
 /* style */
@@ -473,6 +474,7 @@ outline: initial;
 outline: unset;
 
 ```
+
 #### Type of CSS Boxes
 
 The type of box defined applied to an element is specified by the [`display`](https://developer.mozilla.org/en-US/docs/Web/CSS/display) property.  The three common values for the property are listed below:
@@ -501,35 +503,154 @@ A box of type `inline-block` flows with the document and other inline elements a
 
 ##### `font-family`
 
+[`font-family`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family)
+
+specify a font or a list of fonts to the selected elements.
+
+```CSS
+
+p {
+    font-family: Arial, sans-serif;
+}
+
+```
+
+There are five generic fonts
+
+* `serif`
+* `sans-serif`
+* `monospace`
+* `cursive` - font that emulates cursive writing
+* `fantasy` - decorative fonts.
+
+Not all fonts are available on a client, therefore it is a good idea to provide a **font stack** so the browser has multiple fonts to fall back on.
+
 ##### `font-size`
+
+[`font-size`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-size)
+
+Specify the size of the font.  The most common units to size text are:
+
+* `px`
+* `em`
+* `rem`
+
+Percentages can also be used.
 
 ##### `font-style`
 
+[`font-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-style)
+
+Property to italicize font.  Values are
+
+* `normal` - sets text to normal font
+* `italic` - sets text to italic version of font.  If italic font is not available, italics will be simulated with `oblique`.
+* `oblique` - simulated version of the italic font.
+
 ##### `font-weight`
+
+[`font-weight`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight)
+
+Sets how bold the text is.
+
+* `normal` - regular weight of the font
+* `bold` - bold font
+* `lighter` - one step lighter than parent's boldness
+* `bolder` - one step heaver than parent's boldness
+* `100-900` - numeric boldness
 
 ##### `text-transform`
 
+[`text-transform`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-transform)
+
+Allows text to be transformed. Values are:
+
+* `none` - no transformations applied
+* `uppercase` - all text is capitalized
+* `lowercase` - all text is lowercase
+* `capitalize` - all first letter of each word is capitalized
+* `full-width`- transforms all glyphs to be written inside a fix width square.
+
 ##### `text-decoration`
+
+[`text-decoration`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration)
+
+Sets/unsets text decorations on fonts.  Values are:
+
+* `none` - unsets any text decorations
+* `underline` - text is underlined
+* `overline` - gives text an overline
+* `line-through` = puts a strikethrough over text.
+
+Multiple values can be assigned to `text-decoration`.
 
 ##### `text-shadow`
 
-##### `font` shorthand property
+[`text-shadow`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-shadow) has the following syntax that takes four properties:
+
+```CSS
+
+h1 {
+    text-shadow: 4px 5px 6px #999999;
+}
+
+```
+
+1. horizontal offset - required value which indicates the horizontal offset;
+2. vertical offset - required value which indicates the vertical offset.
+3. blur radius - Default is 0, no blur, but a higher value means that the shadow is more blurred.
+4. shadow color - default is `black`, but this is the shadow color.
+
+Multiple shadows can be applied to the same text by including multiple shadow values separated by commas.
+
+##### `font` Shorthand Property
+
+[`font`](https://developer.mozilla.org/en-US/docs/Web/CSS/font) - allows you to set many properties related to fonts.
+
+it is written in the following order:
+
+`font`: [`font-style`] [`font-variant`] [`font-weight`] [`font-stretch`] [`font-size`] [`line-height`] [`font-family`]
 
 #### Text Layout Styles
 
 ##### `text-align`
 
+[`text-align`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-align)
+
+Controls how the text inside a content box is aligned.  Has the following values:
+
+* `left` - left justifies the text
+* `right` - right justifies the text
+* `center` - centers the text
+* `justify` - spreads out text so that all lines of text are the same width.
+
 ##### `line-height`
+
+[`line-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height)
+
+Sets the height of each line of text.  Can take most length and size units, and also takes a unitless value which is multiplied against `font-size` to get line height.
 
 ##### `letter-spacing`
 
+[`letter-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing)
+
+Sets spacing between letters.  The value can take most length and size units.
+
 ##### `word-spacing`
+
+[`word-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/word-spacing)
+
+Sets spacing between words.
+
+#### Other Font and Layout Properties
+
+<https://developer.mozilla.org/en-US/docs/Learn/CSS/Styling_text/Fundamentals#Other_properties_worth_looking_at>
 
 ### 4.2.2. Styling Lists
 
 ### 4.2.3. Styling Links
 
-### 4.2.4. Web Fonts 
+### 4.2.4. Web Fonts
 
 ## 4.3. Styling Boxes
 

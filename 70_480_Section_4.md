@@ -648,6 +648,12 @@ Sets spacing between words.
 
 ### 4.2.2. Styling Lists
 
+#### Handling List Spacing
+
+#### List Specific Styles
+
+#### Controlling List Counting
+
 ### 4.2.3. Styling Links
 
 ### 4.2.4. Web Fonts

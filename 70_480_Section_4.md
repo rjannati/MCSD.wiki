@@ -342,14 +342,152 @@ p {
 
 Another way to set transparency is to set the `opacity` property.  Again 0 is fully transparent, and 1 is fully opaque. Ex: `opacity: 0.5;`
 
-
 #### Functions
 
-CSS has functions that can operate as values. `rgb()` and `hsl()` are examples of them. [List of CSS functions](https://www.w3schools.com/cssref/css_functions.asp).
+CSS has functions that can operate as values. `rgb()` and `hsl()` are examples of them.
+
+[List of CSS functions](https://www.w3schools.com/cssref/css_functions.asp).
 
 ### 4.1.4. Cascade and Inheritance
 
+There may be cases where multiple CSS rules can match the same element.  This section deal which rules gets applied.
+
+#### Cascade
+
+There are three factors that determine which rules get applied.
+
+1. Importance
+2. Specificity
+3. Source order
+
+##### Importance
+
+Any declaration that is marked as `!important` will win over all others.
+
+Generally the use of `!important` is discouraged and is not considered a best practice, however, it is there if a rule cannot be rewritten.
+
+Example: `color: blue !important`
+
+##### Specificity
+
+<https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Cascade_and_inheritance#Specificity>
+
+This is a measure of how specific a selector is and how many elements it could match.  Depending on the selector being used, certain selectors can outweigh others in priority.
+
+You can measure specificity in terms of a score that has 4 digits. Here is how specificity is scored:
+
+1. If the css style is inside a style attribute, then its specificity score is 1000, otherwise it is zero.
+2. If the selector has an id selector, then 100 points is added to the specificity score for each id selector.
+3. If the selector has a class, attribute, or pseudo-class selector, then add 10 for each selector.
+4. If the selector contains an element or a pseudo-element, then add 1 for each selector.
+
+##### Source Order
+
+If there are two rules, that have the same importance and specificity, the last rule defined in the stylesheet wins.
+
+#### Inheritance
+
+The idea of inheritance is that certain property values of the parent element are applied to its child elements.  
+
+There will be some properties that are inherited, and some properties that do not.  Inheritance is useful because we wont have to redefine declarations for each selector.
+
+* `font-family`, `color` is usually inherited
+* `margin`, `padding`, `background-color` is not inherited.
+
+Consult the [CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference) to be exactly sure which properties are inherited.
+
+##### Controlling Inheritance
+
+There are four property values for specifying inheritance
+
+| Value                                                                 | Description                                                                                                                                                                                                                                             |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`inherit`](https://developer.mozilla.org/en-US/docs/Web/CSS/inherit) | Sets the property value to a selected element to that of its parent.                                                                                                                                                                                    |
+| [`initial`](https://developer.mozilla.org/en-US/docs/Web/CSS/initial) | Sets the property value to a selected element to the browser default stylesheet for that element.  If no value is set by the browser's default stylesheet and the property is naturally inherited, then the property value is set to `inherit` instead. |
+| [`unset`](https://developer.mozilla.org/en-US/docs/Web/CSS/unset)     | Resets the property to its natural value.  If the property is naturally inherited, then it acts like `inherit` otherwise it acts like `initial`                                                                                                         |
+| [`revert`](https://developer.mozilla.org/en-US/docs/Web/CSS/revert)   | Reverts the property to the value it would have had if the current origin had not applied any styles to it.  If the property                                                                                                                            |
+
 ### 4.1.5. Box Model
+
+The box model is the foundation for layout and is represented by a rectangular box.
+
+#### Box Properties
+
+![The Box Model](https://mdn.mozillademos.org/files/13647/box-model-standard-small.png)
+
+NOTE: The content box is the area in which content is displayed.
+
+1. `width` and `height` directly control the size of the content box.
+2. `padding` is the margin between the content box and the `border`.
+3. `border` sits between the `padding` and `margin`.
+4. `margin` surrounds the `border` and everything else inside it.  It pushes up against other CSS boxes.
+
+#### Box Manipulation
+
+##### Overflow
+
+[`overflow`](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow), `overflow-x`, `overflow-y` are properties that handle how the content is displayed if the content does not fit inside the box. 
+
+It can have the following values:
+
+* `visible` - Overflowing content is not clipped and is visible outside of the box.
+* `hidden` - Overflowing content is clipped and no scrollbar is provided to view the overflow.
+* `scroll` - Content is clipped to fit the box and scrollbars are always displayed.
+* `auto` - Content is clipped to fit the box and scrollbars are displayed if necessary.
+
+##### Background Clip
+
+[`background-clip`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-clip) - property that sets an element's `background-color` or `background-image` extends underneath the border.
+
+It can have the following values:
+
+* `border-box` - The background extends to the outside edge of the border (but underneath the border in z-ordering).
+* `padding-box` - The background extends to the outside edge of the padding. No background is drawn beneath the border.
+* `content-box` - The background is painted within (clipped to) the content box.
+
+##### Outline
+
+[`outline`](https://developer.mozilla.org/en-US/docs/Web/CSS/outline) is similar to `border` but are different in the following:
+
+* Outlines are drown outside of an element's content and never takes up space.
+* According to the spec, outlines do not have to be rectangular.
+
+`outline` syntax
+```CSS
+
+/* style */
+outline: solid;
+
+/* color | style */
+outline: #f66 dashed;
+
+/* style | width */
+outline: inset thick;
+
+/* color | style | width */
+outline: green solid 3px;
+
+/* Global values */
+outline: inherit;
+outline: initial;
+outline: unset;
+
+```
+#### Type of CSS Boxes
+
+The type of box defined applied to an element is specified by the [`display`](https://developer.mozilla.org/en-US/docs/Web/CSS/display) property.  The three common values for the property are listed below:
+
+##### `block`
+
+A box of type `block` can have a width or height applied to it. `block` elements have content before and after appear on a new line.
+
+##### `inline`
+
+A box of type `inline` flows with the document text and is pretty much the opposite of `block`.  Height and width settings dont apply to the element if it is inline.
+
+##### `inline-block`
+
+A box of type `inline-block` flows with the document and other inline elements and can have a height and width applied to it.
 
 ## 4.2. Styling Text
 

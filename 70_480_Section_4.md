@@ -650,15 +650,460 @@ Sets spacing between words.
 
 #### Handling List Spacing
 
+When styling lists it is important to keep vertical rhythm.  Vertical rhythm allows for better structure and readability in text.
+
+<https://zellwk.com/blog/why-vertical-rhythms/>
+<http://typecast.com/blog/4-simple-steps-to-vertical-rhythm>
+
 #### List Specific Styles
+
+##### `list-style-type`
+
+[`list-style-type`](https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-type)
+
+Sets the marker or the "bullet" point of a list item element and can have the following values:
+
+* `disc` - A filled circle
+* `circle`- A hollow circel
+* `square` - A filled square
+* `decimal` - Decimal numbers beginning with one.
+
+The list above is not exhaustive: <https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-type>
+
+##### `list-style-position`
+
+[`list-style-position`](https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-position)
+
+Sets whether the bullets appear inside the list items or outside them before the start of each item.  The default value is outside.
+
+* `inside` - the bullet is inside of the content box of the list item element.
+* `outside` - the bullet is outside of the content box of the list item element.
+
+##### `list-style-image`
+
+[`list-style-image`](https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-image)
+
+This property allows for a custom image to be used as a bullet.  An example is provided below:
+
+```CSS
+
+ul {
+  list-style-image: url('myCustomBullet.svg');
+}
+
+```
+
+##### `list-style` shorthand property
+
+[`list-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/list-style)
+
+`list-style` is the single shorthand property for all three of the above properties.  The values can be listed in any order and you can use one, two or all three of the values for each of the respective properties.  The `list-style-type` value is used as a fallback if for some reason the image cannot be loaded.
 
 #### Controlling List Counting
 
+Controlling list counting primarily deals with ordered lists (`<ol>`).  There may be instances where you may want to number the list differently.
+
+##### `start` Attribute
+
+Specifying a `start` attribute on the ordered list element will start counting the list at the number specified.
+
+###### `start` code
+
+```HTML
+
+<ol start="3">
+    <li>This number should be 3</li>
+    <li>This number should be 4</li>
+    <li>This number should be 5</li>
+</ol>
+```
+
+###### `start` output
+
+<ol start="3">
+    <li>This number should be 3</li>
+    <li>This number should be 4</li>
+    <li>This number should be 5</li>
+</ol>
+
+##### `reversed` Attribute
+
+The list will count down instead of up.
+
+###### `reversed` code
+
+```HTML
+
+<ol reversed>
+    <li>This number should be 3</li>
+    <li>This number should be 2/li>
+    <li>This number should be 1</li>
+</ol>
+```
+
+###### `reversed` output
+
+<ol reversed>
+    <li>This number should be 3</li>
+    <li>This number should be 2</li>
+    <li>This number should be 1</li>
+</ol>
+
+##### `value` Attribute
+
+The `value` attribute allows you to assign a value to the list item specifically.
+
+###### `value` code
+
+```HTML
+
+<ol>
+    <li value="3">This is 3</li>
+    <li value="5">This is 5</li>
+    <li value="7">This is 7</li>
+</ol>
+
+```
+
+###### `value` output
+
+<ol>
+    <li value="3">This is 3</li>
+    <li value="5">This is 5</li>
+    <li value="7">This is 7</li>
+</ol>
+
+#### See Also
+
+* <https://developer.mozilla.org/en-US/docs/Web/CSS/@counter-style>
+* <https://developer.mozilla.org/en-US/docs/Web/CSS/counter-increment>
+ * <https://developer.mozilla.org/en-US/docs/Web/CSS/counter-reset>
+
 ### 4.2.3. Styling Links
+
+One thing to keep in mind is that pseudo-classes help style link states effectively.
+
+#### Link States
+
+Each state has a corresponding pseudo-class.
+
+* `:link` - default state of the link when it isn't in any other state.
+* `:visited` - a link that has already been visited per browser's history
+* `:hover` - state when the link is hovered over by the mouse pointer
+* `:focus` - state when the link has focus, link has been "tabbed" to or HTMLElement.focus() is called.
+* `:active` - state when link is activated or clicked on.
+
+#### Default Styles
+
+* Links are underlined
+* Unvisited links are blue
+* Visited links are purple
+* Hovering a link changes the pointer to a hand icon
+* Focus links have an outline around them
+* Active links are red.
+
+The default behavior can be changed via these CSS properties
+
+* `color`
+* [`cursor`](https://developer.mozilla.org/en-US/docs/Web/CSS/cursor) - changes mouse pointer style
+* [`outline`](https://developer.mozilla.org/en-US/docs/Web/CSS/outline)
+
+##### LoVe Fears HAte
+
+When styling links, order is important since each style builds off each other.  So, the mnemonic **L**o**V**e **F**ears **HA**te specifies an order that should be preserved when styling links.
+
+```CSS
+
+a {}
+a:link {}
+a:visited {}
+a:focus {}
+a:hover {}
+a:active {}
+
+```
+
+#### Including Icons on Links
+
+TODO:  Will include later as this is not a priority right now.
+
+#### Styling Links as Buttons
+
+Unordered lists can be styled as buttons.
 
 ### 4.2.4. Web Fonts
 
+Web fonts allow custom fonts for your web page for customized styling.
+
+#### `@font-face`
+
+The [`@font-face`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face) block allows you to define a custom `font-family` value for your css file.  The basic syntax is shown below:
+
+```CSS
+
+@font-face {
+    font-family: "mySansSerifFont";
+    src: url("mySansSerifFont.ttf");
+}
+
+html {
+    font-family: "mySansSerifFont", sans-serif;
+}
+
+```
+
+##### Bulletproof `@font-face` Syntax
+
+There are more declarations to `@font-face` block.
+
+<https://www.paulirish.com/2009/bulletproof-font-face-implementation-syntax/>
+
+```CSS
+
+@font-face {
+    font-family: 'myfont';
+
+    src: url('fonts/myfont.woff') format('woff'),
+        url('fonts/myfont.woff2') format('woff2'),
+        url('fonts/myfont.ttf') format('truetype'),
+        url('fonts/myfont.svg') format('svg'),
+        url('') format('');
+
+    font-weight: normal;
+    font-style: normal;
+}
+
+```
+
+* `font-family` - Again, this is to define the name of the font
+* `src` - value of the property has two parts.  First part is the url that specifies the location of the file.
+  
+  * `format` - defines the type of the font file.  The following values can be specified for this function:
+    * `"woff2"`
+    * `"woff"`
+    * `"opentype"`
+    * `"truetype"`
+    * `"embedded-opentype"`
+    * `"svg"`
+  
+* `font-weight` - specify the font weight for the `font-face` block (bold, normal, 100-900)
+* `font-style` - specify whether the font is italic
+  
 ## 4.3. Styling Boxes
+
+### 4.3.1. Box Model Revisited
+
+#### Box Properties Revisited
+
+##### `width` and `height`
+
+Box heights dont observe percentage lengths.  Box height always adopts the height of the box content unlext an absolute height is set.
+
+Borders ignore percentage width settings as well.
+
+Be aware of [margin collapsing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Box_Model/Mastering_margin_collapsing) where if there are two boxes that touch each other, the distance between them is the largest margin (`margin-bottom` for the box above and `margin-top` for the box below).
+
+##### width and height constraints
+
+[`min-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/min-width) - specify a minimum width for the box
+[`max-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/max-width) - specify a max width for the box
+[`min-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/min-height) - specify a min height for the box
+[`max-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/max-height) - specify a max height for the box
+
+##### `overflow` Property
+
+[`overflow`](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow)
+
+If a box is absolutely sized, then the content may not fit within the size.  The `overflow` property determines how the content overflows the box.  The values are below:
+
+* `auto` - overflowing content is hidden and scroll bars are shown.
+* `hidden`- overflowing content is hidden.
+* `visible` - overflowing content is shown outside the box.
+
+#### Advanced Box Properties
+
+##### `box-sizing`
+
+[`box-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing)
+
+Defines how the browser should calculate the total width and height of an element.
+
+Values are:
+
+* `content-box` - default css sizing behavior.  Any border or padding will be added to the content width.
+* `border-box` - tells the browser to size the border, padding and content inclusively to the defined width or height.
+
+### 4.3.2. Backgrounds
+
+The background of an element is the area that sits underneath the element's content, paddaing and porder.
+
+#### Basics
+
+##### `background-color`
+
+[`background-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-color)
+
+Define a solid color for the background.
+
+```CSS
+p {
+    background-color: blue;
+}
+```
+
+##### `background-image`
+
+[`background-image`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-image)
+
+Specifies a background image to display in the background of an element.  
+
+```CSS
+
+p {
+    background-image: url(https://mydomain.com/someimage.png)
+}
+
+```
+
+##### `background-repeat`
+
+[`background-repeat`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-repeat)
+
+Specifies how the background image is repeated.  Most common values are:
+
+* `no-repeat` - image is shown only once
+* `repeat-x` - image is repeated horizontally
+* `repeat-y` - image is repeated vertically
+* `repeat` - image is repeated horizontally and vertically
+
+##### `background-position`
+
+[`background-position`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-position)
+
+Specify a position for the background image.  This property takes two values which specifies the horizontal and vertical coordinates of the image.  Top left corner is the origin.  The value types it can take can be of the following:
+
+* Absolute Values such as pixels - ex: `background-position: 10px 30px;`
+* Relative values such as rems - ex `background-position: 20rem 2.5rem;`
+* Percentages - ex `background-position: 90% 25%;`
+* Keywords such as `left`, `center`, `right`, `top`, `bottom`
+
+The value types can be mixed and matched.  
+
+#### Background Images
+
+##### Gradients
+
+A background image can also take a `linear-gradient()` function to apply a gradient background which takes at least 3 parameters.  
+
+The parameters are
+
+* direction (either an angle, or predefined directions: `to bottom`, `to top`, `to right`, `to left`, `to bottom right`, etc.)
+* color stops
+
+```CSS
+
+p {
+    background-image: linear-gradient(to bottom, red, white)
+}
+
+p .second {
+    background-image: linear-gradient(to bottom, yellow, orange 40%, blue);
+}
+
+```
+
+##### `background-attachment`
+
+[`background-attachment`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-attachment)
+
+specify how the background moves when the content is scrolled and can have fthe following values:
+
+* `scroll` - background will scroll when the page or content is scrolled.
+* `fixed` - background will be in the same position when the content is scrollled
+* `local` - fixes the background to the element that it is set on, so when you scroll the element, the background scrolls with it.
+
+##### `background` Shorthand
+
+[`background`](https://developer.mozilla.org/en-US/docs/Web/CSS/background)
+
+The property is a shorthand that sets the following properties in a single declaration: `background-clip`, `background-color`, `background-image`, `background-origin`, `background-position`, `background-repeat`, `background-size`, and `background-attachment`.
+
+##### Multiple Backgrounds
+
+It is possible to attach multiple backgrounds to a single element.  The values are separated by commas
+
+```CSS
+
+p {
+    background: url(image.png) no-repeat 99% center,
+    url(background-tile.png),
+    linear-gradient(to bottom, yellow, #dddd00 50%, orange)
+}
+
+```
+
+The first background value appears on top, then the second, etc.  
+
+`background-*` properties can have multiple values, but its better to use the background shorthand property in this case.
+
+##### `background-size`
+
+[`background-size`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-size)
+
+Allows you to alter the size of the background image.  This property takes two size values, one for the horizontal and the other for vertical.
+
+```CSS
+
+p {
+    background-image: url(mypng.png);
+    background-size: 20px 20px;
+}
+
+```
+
+### 4.3.3. Borders
+
+#### 4.3.3.1. Recap
+
+##### Shorthand
+
+[`border`](https://developer.mozilla.org/en-US/docs/Web/CSS/border)
+
+Short hand border property to set the width style and color of the property to all 4 sides of the border.
+
+##### Longhand Options
+
+`border-top`, `border-right`, `border-bottom`, `border-left` - set thickness, color, and style to one side of the border
+
+`border-width`, `border-style`, `border-color` - set respective property for all sides of the border.
+
+`border-[side]-[property]` - (ex: `border-top-width`) set a single property for a single side.
+
+#### 4.3.3.2. Border Radius
+
+[`border-radius`](https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius)
+
+Allows you to set rounded corners on a border.  This can take 1, 2, 3, 4 parameters.
+
+If using one value, then border radius is applied to all four corners
+
+If using two values, the 1st value is for top left and bottom right corners, and the 2nd value is for top right and bottom left corners.
+
+If using 3 values, 1st value is top left, 2nd value is top right and bottom left, and 3rd value is bottom right
+
+If using 4 values, 1st is top left, 2nd top right, 3rd bottom right, 4th is bottom left
+
+##### Elipitical corners
+
+Eliptical corners can be created by specifying two radii  separated by `/`.
+
+#### 4.3.3.3. Border Images
+
+//TODO:
+
+### 4.3.4. Styling Tables
+
+### 4.3.5. Advanced Box Effects
 
 ## 4.4. Adaptive UI
 

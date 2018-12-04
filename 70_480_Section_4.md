@@ -1293,6 +1293,16 @@ Order defines how items will be ordered.
 
 ### 4.4.3. Grid Layout
 
+CSS Grid layout is a two dimensional layout system for the web.
+
+#### 4.4.3.1. Grid Layout Basics
+
+#### 4.4.3.2. Creating a Grid
+
+#### 4.4.3.3. Line Based Placement
+
+#### 4.4.3.4. Positioning with `grid-template-areas`
+
 ### 4.4.4. Floats
 
 ### 4.4.5. Positioning

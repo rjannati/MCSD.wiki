@@ -777,7 +777,7 @@ The `value` attribute allows you to assign a value to the list item specifically
 
 * <https://developer.mozilla.org/en-US/docs/Web/CSS/@counter-style>
 * <https://developer.mozilla.org/en-US/docs/Web/CSS/counter-increment>
- * <https://developer.mozilla.org/en-US/docs/Web/CSS/counter-reset>
+* <https://developer.mozilla.org/en-US/docs/Web/CSS/counter-reset>
 
 ### 4.2.3. Styling Links
 
@@ -937,7 +937,7 @@ Values are:
 
 The background of an element is the area that sits underneath the element's content, paddaing and porder.
 
-#### Basics
+#### Background Basics
 
 ##### `background-color`
 
@@ -1103,8 +1103,208 @@ Eliptical corners can be created by specifying two radii  separated by `/`.
 
 ### 4.3.4. Styling Tables
 
+#### `table-layout`
+
+#### `border-collapse`
+
 ### 4.3.5. Advanced Box Effects
 
-## 4.4. Adaptive UI
+#### 4.3.5.1. Box Shadows
 
-## 4.5. Animations
+[`box-shadow`](https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow)
+
+Allows you to apply a shadow to an element box.  
+
+#### 4.3.5.2. CSS Filters
+
+//TODO:
+
+#### 4.3.5.3. Blend Modes
+
+//TODO:
+
+## 4.4. CSS Layout
+
+### 4.4.1. Default FLow
+
+Elements are laid out according to the element's box model properties.  The `display` property defines how an element is to be laid out in the document.
+
+Things to note about `block` elements
+
+* Element's content is 100% of the width of its parent.
+* Element is tall as its content
+
+Thing to note about `inline` elements
+
+* width or height cannot be set on `inline` elements
+
+Block level elements are laid out in the direction in the writing mode of the document.  Each block will appear on a new line.
+
+Inline elements sit on the same line as long as there is space in the parent block level element.  If there is no space, elements will move down to a new line.
+
+Margin collapsing is also applied on two adjacent block elements.
+
+### 4.4.2. Flexbox
+
+Flexbox or the flexible box layout model is a one dimensional layout method for laying out items in rows or columns.  
+
+To apply the flexbox, layout, the parent element that contains the child elements to be laid out using flexbox should have a `display` property value of `flex`.
+
+```HTML
+<style>
+div .parent {
+    display: flex;
+}
+
+div .child {
+    width: 50px;
+    height: 50px;
+    background-color: green;
+    margin: 5px;
+}
+</style>
+<div class="parent">
+    <div class="child"></div>
+    <div class="child"></div>
+    <div class="child"></div>
+    <div class="child"></div>
+</div>
+```
+
+#### `flex-direction`
+
+[`flex-direction`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-direction)
+
+This property defines the direction of how the items inside the flexbox are to be laid out and can have the following values:
+
+* row
+* column
+* row-reverse
+* column-reverse
+
+#### `flex-wrap`
+
+Defines how items inside of the flex box are to be wrapped.
+
+This property can have the following values:
+
+* nowrap
+* wrap
+* wrap-reverse
+
+#### `flex-flow`
+
+[`flex-flow`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-flow)
+
+`flex-flow` is a short hand property for `flex-direction` and `flex-wrap`.
+
+Example:
+
+`flex-flow: row wrap;`
+
+#### `flex`
+
+[`flex`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex)
+
+`flex` is a short hand property for `flex-grow`, `flex-shrink`, and `flex-basis`.
+
+it is to be used in this manner:
+
+`flex <flex-grow value> <flex-shrink value> <flex-basis value>`
+
+#### Longhand Properties Related to `flex`
+
+##### `flex-grow`
+
+[`flex-grow`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-grow)
+
+Sets how much available space in the flex container that should be assigned to that item.
+
+example:
+
+`flex-grow: 1;`
+
+It is really more of a ratio to define how much space an item can take up inside the flex container.  It is a unitless value.
+
+##### `flex-shrink`
+
+[`flex-shrink`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-shrink)
+
+sets the flex shrink factor of an item.  Again this is similar to `flex-grow` in that it is ratio, but specifically deals with shrinking.
+
+##### `flex-basis`
+
+[`flex-basis`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-basis)
+
+property which sets the initial main size of the flex item. 
+
+it have two types of values:
+
+`<width>` - an absolute value, a percentage, or the keyword `auto`.  Must be positive.  `auto` indicates to look at the items `width` and `height` property.
+
+`content` - automatic sizing based on the item's content.
+
+#### Horizontal and Vertical Alignment
+
+##### `align-items`
+
+[`align-items`](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)
+
+This property controls where the item sits on the cross axis.  
+
+It can have the following values:
+
+* `stretch` (default) - item stretches across cross axis.
+* `flex-start` - item starts starting edge of the cross axis
+* `flex-end` - item starts at the end of the cross axis.
+* `center` - centers the item along the cross axis.
+
+See also [`align-self`](https://developer.mozilla.org/en-US/docs/Web/CSS/align-self).  `align-self` allows to override the `align-items` at the item level.
+
+##### `justify-content`
+
+[`justify-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content)
+
+Controls how items sit on the main axis.
+
+It can have the following values:
+
+* `flex-start` (default) - pack flex items at the start.
+* `flex-end` - pack items from the end
+* `center` - pack items around the center
+* `space-around` - distribute items evenly and items have half-size space on either end.
+* `space-between` - distributes items evenly and the first item is flush with the start and the last is flush with the end.
+* `space-evenly` - distributes items evenly in the container.  `auto` sized items are stretched to fit.
+
+#### Ordering Flex Items
+
+[`order`](https://developer.mozilla.org/en-US/docs/Web/CSS/order)
+
+example:
+
+`order: 2;`
+
+Order defines how items will be ordered.  
+
+* all flex items by default will have `order` of 0
+* flex items will appear first if they have a lower value.
+* flex items with the same `order` value will appear in source order.
+* A negative value can be set to make items appear earlier.
+
+### 4.4.3. Grid Layout
+
+### 4.4.4. Floats
+
+### 4.4.5. Positioning
+
+### 4.4.6. Multiple Column Layout
+
+### 4.4.7. Horizonal and Vertical Alignment
+
+### 4.4.8. Ordering Flex Items
+
+### 4.4.9. Nested Flex Boxes
+
+## 4.5. Adaptive UI
+
+## 4.6. Animations

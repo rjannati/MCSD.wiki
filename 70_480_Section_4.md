@@ -1299,21 +1299,94 @@ CSS Grid layout is a two dimensional layout system for the web.
 
 #### 4.4.3.2. Creating a Grid
 
-#### 4.4.3.3. Line Based Placement
+The container element that hold the elements to be laid out in a grid needs to have the following css property:
+
+```CSS
+
+.container {
+    display: grid;
+}
+
+```
+
+##### `grid-template-columns`
+
+##### `grid-template-rows`
+
+#### 4.4.3.3. Grid Lines
 
 #### 4.4.3.4. Positioning with `grid-template-areas`
 
 ### 4.4.4. Floats
 
+Floats allow text wrapping around an image or some other content.
+
+#### `float` Property
+
+[`float`](https://developer.mozilla.org/en-US/docs/Web/CSS/float)
+
+`float` can have the following values:
+
+* `left` - element must float on the left side of the containing block.
+* `right` - element must float on the right side of the containing block.
+* `none` - element does not float.
+
+A floated element is taken out of the normal flow of the element.  The boxes of the following items actually is positioned behind the floated item.
+
+#### `clear` Property
+
+[`clear`](https://developer.mozilla.org/en-US/docs/Web/CSS/clear)
+
+Property that specifies on which side of an element floating elements are not allowed to float.
+
+`clear` is applied to non-floating blocks and can have the following values:
+
+* `none` - the element is not moved down to clear past floating elements.
+* `left` - element is moved down to clear past left floats.
+* `right` - element is moved down to clear past right floats.
+* `both` - element is moved down to clear past both right and left floats.
+
+#### Clearing Boxes Wrapped Around a Float
+
+##### clearfix hack
+
+```CSS
+.wrapper {
+    content: "";
+    clear:both;
+    display:block;
+}
+```
+
+##### Using `overflow`
+
+Set the `overflow` property to `auto` in the wrapping container.
+
+##### `display:flow-root`
+
+The modern way of solving this issue is to add `display: flow-root;` to the wrapper.
+
 ### 4.4.5. Positioning
 
+Positioning allows elements to be taken out of the normal document flow as well as make them behave differently.
+
+#### `position` Property
+
+#### Static positioning
+
+#### `top`, `left`, `bottom`, `right`
+
+#### Absolute positioning
+
+#### Positioning Contexts
+
+#### `z-index` Property
+
+#### Fixed Positioning
+
+#### `sticky` Positioning
+
 ### 4.4.6. Multiple Column Layout
-
-### 4.4.7. Horizonal and Vertical Alignment
-
-### 4.4.8. Ordering Flex Items
-
-### 4.4.9. Nested Flex Boxes
 
 ## 4.5. Adaptive UI
 

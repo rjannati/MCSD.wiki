@@ -1372,22 +1372,161 @@ Positioning allows elements to be taken out of the normal document flow as well 
 
 #### `position` Property
 
+[`position`](https://developer.mozilla.org/en-US/docs/Web/CSS/position)
+
+The `position` property determines how an element is placed within an html document.
+
+it can have the following values:
+
+* `static`
+* `relative`
+* `absolute`
+* `fixed`
+* `sticky`
+
 #### Static positioning
+
+`static` positioning is the default positioning every element gets according to the normal document layout flow.
 
 #### `top`, `left`, `bottom`, `right`
 
+depending on the type of positioning, `top`, `left`, `bottom`, and `right` can behave differently.  With respect to `static` positioning, setting any one of these properties will not have an effect.
+
+#### Relative Positioning
+
+The element is position according to the normal flow of the document, then offset relative to its static position.
+
+* `top` - specifies the distance the element's top edge is moved below its normal position
+* `left` - specifies how far right the left edge is moved from its normal position.
+* `bottom` - specifies how far above the bottom edge is moved from its normal position.
+* `right` - specifies how far left the right edge is moved from its normal position.
+
 #### Absolute positioning
 
-#### Positioning Contexts
+An absolutely positioned element no longer exists in the normal document's layout flow.  The element sits on its own layer.  The element is positioned, using `top`, `left`, `bottom`, `right` within the containing block.
 
-#### `z-index` Property
+* `top` - specifies the distance between the element's top edge and the edge of its containing block.
+* `left` - specifies the distance between the element's left edge and the left edge of its containing block.
+* `bottom` - specifies the distance between the element's bottom edge and the bottom edge of its containing block.
+* `right` - specifies the distance between the element's right edge and the right edge of its containing block.
 
 #### Fixed Positioning
 
+Fixed positioning is similar to absolute positioning, except the element is placed relative to the browser viewport.
+
+* `top` - specifies the distance between the element's top edge and the edge of the browser viewport.
+* `left` - specifies the distance between the element's left edge and the left edge of the browser viewport.
+* `bottom` - specifies the distance between the element's bottom edge and the bottom edge of the browser viewport.
+* `right` - specifies the distance between the element's right edge and the right edge of the browser viewport.
+
 #### `sticky` Positioning
+
+a stickily positioned element is treated as relatively positioned until it crosses a certain threshold which after the threshold is crossed, is then treated as a fixed element.
+
+`top`, `left`, `bottom`, `right` behaves like the position is relative when the element is inside the viewport, and fixed when it is outside fo the viewport
+
+#### Positioning Contexts
+
+TODO:
+
+#### `z-index` Property
+
+[`z-index`](https://developer.mozilla.org/en-US/docs/Web/CSS/z-index)
+
+property that sets the z-order of an element.  In other words, is this going to be the top most element on the page in terms of stacking.
+
+it can have the following values
+
+* `auto` - inherits from the parent
+* `<integer>` - Higher the number, the higher the stacking context.
 
 ### 4.4.6. Multiple Column Layout
 
-## 4.5. Adaptive UI
+#### Defining Columns
 
-## 4.6. Animations
+##### `column-count`
+
+[`column-count`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-count)
+
+Controls the number of columns for an element's content.
+
+##### `column-width`
+
+[`column-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-width)
+
+Specifies the ideal column width in a multi column layout.
+
+The container will have as many columns as can fit without any of them having a width less than the column-width value.  THe actual column width may differ from the specified value.  It can be wider to fill available space, or narrower when there is not enough space.
+
+#### Styling Columns
+
+##### `column-gap`
+
+[`column-gap`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-gap)
+
+property that specifies the amount of space in between the columns.
+
+it can have the values:
+
+* `normal` - default spacing which is specified as `1em`
+* `<length>` - size of the gap as a specified length
+* `<percentage>` - size of gap specified as a percentage.
+
+##### `column-rule` and `column-rule-*`
+
+Property that styles the line between columns.
+
+[`column-rule`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule)
+
+short hand property for `column-rule-color`, `column-rule-style` and `column-rule-width`
+
+* [`column-rule-color`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-color) - controls the color of the column line
+* [`column-rule-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-style) - controls the style of the line drawn, eg solid, dotted, etc.
+* [`column-rule-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-width) - thickness of the line drawn
+
+#### Columns and Fragmentation
+
+It may be necessary to control how the content breaks when using columns.  This can lead to a poor reading experience.
+
+If for instance, you have content that is a block content such a styled content box, you dont want that box to spill over to the next column.
+
+In this case, the following property, `break-inside` will help
+
+[`break-inside`](https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside)
+
+defines how breaks should behave inside a box.
+
+Example:
+
+```CSS
+
+.card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+```
+
+For more detail, see [CSS Fragmentation](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Fragmentation)
+
+## 4.5. CSS Exclusions (Draft Spec)
+
+TODO:  This is a microsoft browser specific concept.  I am leaving this out for now.
+
+### 4.5.1. Defining Exclusions
+
+### 4.5.2. Declaring Exclusions
+
+## 4.6. Regions, Grouping and Nesting (Draft Spec)
+
+TODO:  This is a microsoft browser specific concept.  I am leaving this out for now.
+
+## 4.7. Transitions & Animations
+
+### 4.7.1. CSS Transitions
+
+### 4.7.2. Testing for Animation Support
+
+### 4.7.3. Using CSS Animations
+
+## 4.8. Adaptive UI

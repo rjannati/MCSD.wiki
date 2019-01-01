@@ -1236,7 +1236,7 @@ sets the flex shrink factor of an item.  Again this is similar to `flex-grow` in
 
 [`flex-basis`](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-basis)
 
-property which sets the initial main size of the flex item. 
+property which sets the initial main size of the flex item.
 
 it have two types of values:
 
@@ -1525,8 +1525,273 @@ TODO:  This is a microsoft browser specific concept.  I am leaving this out for 
 
 ### 4.7.1. CSS Transitions
 
-### 4.7.2. Testing for Animation Support
+#### 4.7.1.1. Fundamentals
 
-### 4.7.3. Using CSS Animations
+A transition occurs when one element changes from one state to another.  It is a type of animation.  However, not all animations are transitions as we will see.
 
-## 4.8. Adaptive UI
+#### 4.7.1.2. Properties that can be Transitioned
+
+The following url provides properties that can either be animated or transitioned:
+
+<https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animated_properties>
+
+#### 4.7.1.3. Defining Transitions
+
+##### Transition Longhand Properties
+
+[`transition-property`](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-property) - the property or properties to which the transistion effect should be applied.
+
+[`transition-duration`](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-duration) - the duration of the transition.  The time or duration specified either in seconds (`s`) or milliseconds (`ms`).
+
+[`transition-timing-function`](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function) - this is a property how the intermediate values are calculated between the start and the end of a transition.
+
+[`transition-delay`](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-delay) - how long to wait befor starting a transition.  This is defined as a time value in either seconds or milliseconds.
+
+##### `transition` Shorthand Property
+
+[`transition`](https://developer.mozilla.org/en-US/docs/Web/CSS/transition)
+
+This is a shorthand property for the above longhand properties.
+
+```CSS
+div {
+    transition: <property> <duration> <timing-function> <delay>;
+}
+
+```
+
+##### Transition Example
+
+<https://codepen.io/rjannati/pen/yGMyPO>
+
+### 4.7.2. CSS Animations
+
+There are three advantages to use CSS animations over JavaScript driven animations
+
+1. They are simpler to use for simple animations.
+2. For the most part the animations run well
+3. The browser controls the animation
+
+#### 4.7.2.1. Testing for CSS Animation
+
+Code to check for CSS Animation support
+ref: <https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Detecting_CSS_animation_support>
+
+```JavaScript
+var animation = false,
+    animationstring = 'animation',
+    keyframeprefix = '',
+    domPrefixes = 'Webkit Moz O ms Khtml'.split(' '),
+    pfx  = '',
+    elem = document.createElement('div');
+
+if( elem.style.animationName !== undefined ) { animation = true; }
+
+if( animation === false ) {
+  for( var i = 0; i < domPrefixes.length; i++ ) {
+    if( elem.style[ domPrefixes[i] + 'AnimationName' ] !== undefined ) {
+      pfx = domPrefixes[ i ];
+      animationstring = pfx + 'Animation';
+      keyframeprefix = '-' + pfx.toLowerCase() + '-';
+      animation = true;
+      break;
+    }
+  }
+}
+```
+
+#### 4.7.2.2. Using CSS Animations
+
+Animations consist of two components.  
+
+1. A CSS style describing the CSS animation
+2. A set of keyframes which describes how the element in question is to be animated.
+
+The `animation` property does not configure how the animation appears.  This is done using `@keyframes` at-rule.
+
+##### 4.7.2.2.1. `animation` and its Longhand Properties
+
+[`animation`](https://developer.mozilla.org/en-US/docs/Web/CSS/animation)
+
+###### `animation-name`
+
+[animation-name](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-name)
+
+Sets one or more animations to apply to an element.
+
+Each name is a `@keyframes` at-rule.
+
+Example
+
+`animation-name: slidein, bounce;`
+
+###### `animation-timing-function`
+
+[`animation-timing-function`](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timing-function)
+
+Configures how the animation progresses from one state to another.  This property is set by defining a timing function.
+
+###### `animation-delay`
+
+[`animation-delay`](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay)
+
+Configure the delay time between the time the animation is loaded and when it starts.
+
+Example:
+
+`animation-delay: 5s;`
+
+###### `animation-iteration-count`
+
+[`animation-iteration-count`](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-iteration-count)
+
+Configures the number of times the animation should repeat.  This property is set by a single number or the value `infinite`.
+
+###### `animation-direction`
+
+[`animation-direction`](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-direction)
+
+Property that sets whether an animation should play forwards, backwards, alternating, etc.
+
+Example:
+
+`animation-direction: [normal | reverse | alternate | alternate-reverse]`
+
+###### `animation-fill-mode`
+
+[`animation-fill-mode`](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-fill-mode)
+
+sets how the CSS animation applies styles to its target before and after its execution.
+
+###### `animation-play-state`
+
+[`animation-play-state`](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-play-state)
+
+Sets whether an animation is running or paused.
+
+Example:
+
+`animation-play-state: [ paused | running ];`
+
+##### 4.7.2.2.2. `@keyframes`
+
+The `@keyframes` at-rule defines a set of steps within an animation.  
+
+Essentially @keyframes is a collection of selectors that contain css rules defining the properties of the element at each point within the animation.
+
+The `from` selector is the rule defining the properties of the element at the start of the animation.
+The `to` selector is the rule defining the properties of the element at the end of the animation.
+
+```CSS
+
+@keyframes slidein {  /* slidein is the animation-name */
+    from {                /* starting keyframe equivalent to 0% */
+        margin-left: 100%;
+        width: 300%;
+    }
+    to {                  /* ending keyframe equivalent to 100% */
+        margin-left: 0%;
+        width: 100%;
+    }
+}
+
+```
+
+Alternatively, a keyframe selector can be named as a percentage value between `0%` and `100%`
+
+```CSS
+
+@keyframes myanimation {
+    0% {
+        top: 0%;
+        background-color: red;
+    }
+    25% {
+        top: 25%;
+    }
+    50% {
+        top: 50%;
+        background-color: green;
+    }
+    75% {
+        top: 75%;
+    }
+    100% {
+        top: 100%;
+        background-color: blue;
+    }
+}
+```
+
+##### 4.7.2.2.3. Animation Example
+
+TODO:
+
+## 4.8. Media Queries
+
+Media queries are used when the site needs to be modified depending on the device type or specific characteristics of the device such as screen resolution or browser viewport width.
+
+<https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries>
+
+### 4.8.1 Syntax
+
+#### Media Types
+
+* `all` - suitable for all devices
+* `print` - intended for paged material and documents viewd on a screen in print preview mode.
+* `screen` - intended for visible screens
+* `speech` - intended for speech synthesizers
+
+#### Media Features
+
+Media features describe specific characteristics of the user agent, output device or environment.
+
+Here is a subset of media features:
+
+* `width` - width of viewport
+* `height` - height of viewport
+* `aspect-ratio` - width to height aspect ratio of viewport
+* `orientation` - orientation of viewport
+* `resolution` - pixel density of output device
+
+#### Logical Operators
+
+`and` - and operator is used to combine multiple media features together into a single media query.
+
+`not` - negation operator
+
+`only` - apply a style only if an entire query matches
+
+`,` (comma) - used to combine multiple media queries into a single rule.
+
+### 4.8.2. Targeting Media Types
+
+Example:
+
+```CSS
+@media screen {
+    /* rules go here */
+}
+```
+
+### 4.8.3. Targeting Media Features
+
+Example:
+
+```CSS
+@media (max-width: 800px) {
+    /* rules go here */
+}
+```
+
+### 4.8.4. Creating Complex Media Queries
+
+Example
+
+```CSS
+
+@media (min-width: 480px) and (max-width: 600px) {
+    /* rules go here */
+}
+
+```

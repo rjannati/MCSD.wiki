@@ -283,7 +283,7 @@ Both of these properties can be set to a string representing CSS color, gradient
 //css hex color
 ctx.fillStyle = '#cc0000';
 //rgb values
-ctx.fillStyle = 'rgba(255, 165, 0, 1)`;
+ctx.fillStyle = 'rgba(255, 165, 0, 1)';
 ```
 
 Also [`globalAlpha`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalAlpha) or a global transparency can be set across the canvas.

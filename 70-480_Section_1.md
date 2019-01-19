@@ -11,7 +11,7 @@ Below is the anatomy of a simple html document. (Example 1.0)
 ```HTML
 <!doctype html>
 <html>       <!-- root html element -->
-    <head>   <!-- head eleemnt is a container for document metadata -->
+    <head>   <!-- head element is a container for document metadata -->
         <meta charset="utf-8">
         <title>My cheesy webpage example.</title>
     </head>
@@ -55,7 +55,7 @@ TODO:  Group these elements by function and provide examples in codepen.
 | [`<figure>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure)            | grouping content that is self contained illustrations, diagrams, etc.                                                                |
 | [`<footer>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer)            | footer for its nearest ancestor, main, sectioning content or sectioning root element.                                                |
 | [`<header>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header)            | introductory content for its nearest ancestor, main element, sectioning content or sectioning root element.                          |
-| [`<mark>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header)              | represents a run of text to be highlighted.                                                                                          |
+| [`<mark>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/mark)              | represents a run of text to be highlighted.                                                                                          |
 | [`<main>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)                | main content of body of a document or application                                                                                    |
 | [`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav)                  | section of a page that links to other pages or parts within the page.                                                                |
 | [`<section>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section)          | thematic grouping of content typically with a heading.                                                                               |

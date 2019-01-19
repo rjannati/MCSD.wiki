@@ -92,14 +92,19 @@ Javascript provides the means to modify the web page.  The Document Object Model
 ##### 1.2.1.2.1 Creating and Placing New Nodes
 
 [`document.createElement(tagname:string, options:object)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) - Creates an HTML element
+
 [`Node.appendChild(child)`](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild) - Adds a child at the end of the list of children of the Html element `Node` and returns a reference to the newly added node.
+
 [`parentNode.insertBefore(newNode, referenceNode)`](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild) - inserts a node before the reference node as a child of the parent node.  ReferenceNode is not optional; either pass a node or null.  Returns the added child except when a new node is a document fragment.
 
 ##### 1.2.1.2.2 Useful properties on Node/Element
 
 `childNodes` - collection of all child elements of the parent element.
+
 `firstChild` - the first child of the parent element.
+
 `lastChild` - the last child of the parent element.
+
 `hasChildNodes` - returns true if the parent element has children.  A good practice is to check before accessing other properties.
 
 ##### 1.2.1.2.3 Removing Elements/Nodes

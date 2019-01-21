@@ -208,13 +208,13 @@ The origin can be translated to a different position.
 
 #### 1.2.3.1 Drawing Rectangles
 
-`ctx.fillRect(x, y, width, height)` - Creates a rectangle at the coordinate (x, y) with the specified width and height.
+[`ctx.fillRect(x, y, width, height)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillRect) - Creates a rectangle at the coordinate (x, y) with the specified width and height.
 
-`ctx.strokeRect(x, y, width, height)` - Creates a rectangle using the current stroke style.
+[`ctx.strokeRect(x, y, width, height)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeRect) - Creates a rectangle using the current stroke style.
 
-`ctx.clearRect(x, y, wicth, height)` - Sets all pixels in the rectangle defined to transparent black, erasing all content.
+[`ctx.clearRect(x, y, width, height)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clearRect) - Sets all pixels in the rectangle defined to transparent black, erasing all content.
 
-`ctx.rect(x,y, width, height)` - creates a rectangle at (x, y) with given width and height.
+[`ctx.rect(x,y, width, height)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/rect) - creates a rectangle at (x, y) with given width and height.  It does not render anything, however subsequently calling `ctx.fill()` or `ctx.stroke()` will render the rectangle.
 
 #### 1.2.3.2 Drawing Paths
 
@@ -226,30 +226,30 @@ Steps to create paths:
 2. Use drawing commands
 3. Once path as been created, stroke or fill the path to render.
 
-`ctx.beginPath()` - starts a new path.
+[`ctx.beginPath()`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/beginPath) - starts a new path.
 
 ##### 1.2.3.2.1 Path Methods
 
-`ctx.moveTo(x, y)` - Moves the pen to the specified coordinates.
+[`ctx.moveTo(x, y)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/moveTo) - Moves the pen to the specified coordinates.
 
-`ctx.lineTo(x, y)` - Draws a line from the current position to (x, y)
+[`ctx.lineTo(x, y)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineTo) - Draws a line from the current position to (x, y)
 
-`ctx.arc(x, y, radius, startAngle, endAngle, antiClockwise)` - draws an arc where (x,y) is the center.
+[`ctx.arc(x, y, radius, startAngle, endAngle, antiClockwise)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/arc) - draws an arc where (x,y) is the center.
 The `startAngle` and `endAngle` are in radians.  `antiClockwise` is an optional parameter where if true, then draws the arc counter clockwise.
 
-`ctx.arcTo(x1, y1, x2, y2, radius)` - TODO: write an appropriate description.
+[`ctx.arcTo(x1, y1, x2, y2, radius)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/arcTo) - adds a circular arc with the given control points and radius.  This method is commonly used to make rounded corners.
 
 #### 1.2.3.3 Bezier and Quadratic Curves
 
-`ctx.quadraticCurveTo(cp1x, cp1y, x, y)` - draws a quadratic bezier curve from the current pen position to (x,y) specified by control point (cp1x, cp1y).
+[`ctx.quadraticCurveTo(cp1x, cp1y, x, y)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/quadraticCurveTo) - draws a quadratic bezier curve from the current pen position to (x,y) specified by control point (cp1x, cp1y).
 
-`ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)` - Draws a cubic bezier curve from the current pen position to (x,y) given control points (cp1x, cp1y) and (cp2x, cp2y).
+[`ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/bezierCurveTo) - Draws a cubic bezier curve from the current pen position to (x,y) given control points (cp1x, cp1y) and (cp2x, cp2y).
 
-`ctx.closePath()` - Adds a straight line to the path going to the start of the subpath.
+[`ctx.closePath()`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/closePath) - Adds a straight line to the path going to the start of the subpath.
 
-`ctx.stroke()` - Draws the shape by stroking the outline.
+[`ctx.stroke()`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/stroke) - Draws the shape by stroking the outline.
 
-`ctx.fill()` - fills the path.  When calling fill, `ctx.closePath()` does not need to be called.
+[`ctx.fill()`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fill) - fills the path.  When calling fill, `ctx.closePath()` does not need to be called.
 
 #### 1.2.3.4 Path2D Objects
 
@@ -331,7 +331,29 @@ Returns a [`gradient`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasGr
 
 The gradient can be applied by setting the `fillStyle` or `strokeStyle` to the gradient object.
 
-TODO: Gradient Example...
+```JavaScript
+
+(function() {
+  var canvas = document.getElementById("canvas");
+  
+  if(canvas.getContext) {
+   var ctx = canvas.getContext("2d");
+
+   ctx.moveTo(25, 25);
+   ctx.rect(25,25, 100, 100);
+
+   var gradient = ctx.createLinearGradient(25, 25, 25, 125);
+   gradient.addColorStop(0, '#fff');
+   gradient.addColorStop(.3, '#00f');
+   gradient.addColorStop(.6, '#0f0');
+   gradient.addColorStop(.9, '#f00');
+
+   ctx.fillStyle = gradient;
+   ctx.fill();
+  }
+})();
+
+```
 
 #### 1.2.3.8 Patterns
 
@@ -347,7 +369,29 @@ TODO: Gradient Example...
 
 The pattern can be applied by setting the `fillStyle` or `strokeStyle` to the pattern object.
 
-TODO: Pattern Example
+```JavaScript
+
+(function() {
+  var canvas = document.getElementById("canvas");
+  
+  if(canvas.getContext) {
+   var ctx = canvas.getContext("2d");
+
+   ctx.moveTo(25, 25);
+   ctx.rect(25,25, 100, 100);
+
+   var image = document.createElement('img');
+   image.src = 'https://5.imimg.com/data5/JD/RK/MY-27600317/car-parking-tile-500x500.png';
+
+   var pattern = ctx.createPattern(image, "repeat");
+
+   ctx.fillStyle = pattern;
+   ctx.stroke();
+   ctx.fill();
+
+  }
+})();
+```
 
 #### 1.2.3.9 Shadows
 
@@ -429,9 +473,17 @@ TODO: SVG Example.
 
 ### 1.3.1 Change the location of an element
 
+It is important to know some things about CSS positioning.  
+
+To change the type of positioning for an element: `element.style.position = ['absolute' | 'relative' | 'fixed' | 'static' | 'sticky']`
+
+To change the positioning values: `element.style.top, element.style.left`
+
 ### 1.3.2 Apply a transform
 
 ### 1.3.3 Show and hide elements
+
+
 
 ---
 

@@ -402,8 +402,29 @@ There are only four properties when setting shadows:
 * [`ctx.shadowBlur`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowBlur) - indicates the size of the blurring effect.
 * [`ctx.shadowColor`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/shadowColor) - css color value as a string that indicates the color of the shadow.
 
-TODO: Shadow Example
+```JavaScript
+(function() {
+  var canvas = document.getElementById("canvas");
   
+  if(canvas.getContext) {
+   var ctx = canvas.getContext("2d");
+
+   ctx.moveTo(25, 25);
+   ctx.rect(25,25, 100, 100);
+   ctx.fillStyle = "#c00";
+
+   ctx.shadowColor = "#999";
+   ctx.shadowBlur = 20;
+   ctx.shadowOffsetX = 15;
+   ctx.shadowOffsetY = 15;
+
+   ctx.stroke();
+   ctx.fill();
+
+  }
+})();
+```
+
 #### 1.2.3.10 Drawing Text
 
 Text can also be drawn in the canvas in the following manner:
@@ -432,7 +453,21 @@ Text can be styled using the following properties on the context object:
   * `rtl` (arabic, hebrew)
   * `inherit` (default)
 
-TODO: Text Example
+```JavaScript
+(function() {
+  var canvas = document.getElementById("canvas");
+  
+  if(canvas.getContext) {
+   var ctx = canvas.getContext("2d");
+
+   ctx.fillStyle = "#0cc";
+   ctx.font = "48px Helvetica";
+   ctx.fillText("Hello World", 55, 55);
+   ctx.strokeText("Hello World", 55, 55);
+
+  }
+})();
+```
 
 #### 1.2.3.11 Drawing Images
 
@@ -457,7 +492,23 @@ There is a two step process to drawing images on the `<canvas>`
 * `dWidth` - the value to scale the destination width
 * `dHeight` - the value to scale the destination height
 
-TODO: Image example
+```JavaScript
+(function() {
+  var canvas = document.getElementById("canvas");
+  
+  if(canvas.getContext) {
+   var ctx = canvas.getContext("2d");
+
+   ctx.fillStyle = "#c00";
+   ctx.font = "20px Helvetica";
+   ctx.fillText("Autobots, transform and roll out!", 55, 55);
+
+   var image = document.createElement("img");
+   image.src = "https://tfwiki.net/mediawiki/images2/3/3a/G1OptimusPrimeStockFootage.jpg";
+   ctx.drawImage(image, 55, 70, 100, 200);
+  }
+})();
+```
 
 ### 1.2.4  Implement SVG Graphics
 
@@ -482,8 +533,6 @@ To change the positioning values: `element.style.top, element.style.left`
 ### 1.3.2 Apply a transform
 
 ### 1.3.3 Show and hide elements
-
-
 
 ---
 

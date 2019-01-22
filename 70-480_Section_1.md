@@ -530,9 +530,53 @@ To change the type of positioning for an element: `element.style.position = ['ab
 
 To change the positioning values: `element.style.top, element.style.left`
 
-### 1.3.2 Apply a transform
+### 1.3.2 Apply a transform (2d)
+
+#### 1.3.2.1 `transform` Property
+
+[`transform`](https://developer.mozilla.org/en-US/docs/Web/CSS/transform) - allows you to transform the element using the following transformation functions:
+
+* `translate(tx, ty)` - moves an element on the x-axis by `tx` and on the y-axis by `ty`.
+* `translateX(tx)` - moves an element horizontally by `tx`.  
+* `translateY` - moves an element vertically by `ty`.
+* `scale(sx, sy)` - scales an element along the x-axis by `sx` and along the y-axis by `sy`
+* `scaleX(sx)` - scales an element horizontally by `sx`.
+* `scaleY(sy)` - scales an element vertically by `sy`
+* `skew(ax, ay)` - distorts an element along the x-axis by the angle `ax` and along the y-axis by the angle `ay`.
+* `skewX(ax)` - skew along the x-axis by angle `ax`
+* `skewY(ay)` - skew along the y-axis by angle `ay`
+* `rotate(a)` - rotates the element by an angle value `a`.  A positve value will be in the clockwise direction where as a negative value will be counter clockwise.
+* `rotateX(a)` - rotates an element along the x-axis by angle value `a`.
+* `rotateY(a)` - rotates an element along the y-axix by angle value `a`;
+
+Note:  the angle can be expressed in degrees, radians, gradians, or turns. See <https://developer.mozilla.org/en-US/docs/Web/CSS/angle>
+
+#### 1.3.2.2. `transform-origin` Property
+
+[`transform-origin`](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin)
+
+The transformation origin is the point around which a transformation is applied.
+
+`transform-origin` can have one, two or three values.
+
+`transform-origin {horizontal} {vertical} {z-offset}`
+
+Valid horizontal values are length, percentages or the keywords `center`, `left` and `right`.
+
+Valid vertical values are length, percentage, or the keywords `top`, `center`, or `bottom`.
+
+Valid z-offset values must be a length.
+
+[`<length>`](https://developer.mozilla.org/en-US/docs/Web/CSS/length)
+[`<percentage>`](https://developer.mozilla.org/en-US/docs/Web/CSS/percentage)
 
 ### 1.3.3 Show and hide elements
+
+There are two ways to show and hide elements.
+
+`element.style.display` - if this property is set to `none`, not only will the element be not visible, but the element will not exist in the rendered page.  The other values such as `block` and `inline` will show the element.  The value `block` will render the element as a block element where as `inline` will render the element as an inline element.
+
+`element.style.visibility` - if the value of the property is set to `hidden`, then the element will not be visble on the page, but will still take up space as if it were on the page.  The value `visible` will display the element or make it visible.
 
 ---
 

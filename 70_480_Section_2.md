@@ -36,7 +36,7 @@ fruits.forEach(function(item, index, array) {
 
 ##### Add to the End of Array
 
-[`Array.push(item[item1, item2, itemN...])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) - Adds an item to the end of array.
+[`Array.push(item[,item1, item2, itemN...])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) - Adds an item to the end of array.
 
 ##### Remove From the End of Array
 
@@ -44,7 +44,7 @@ fruits.forEach(function(item, index, array) {
 
 ##### Add to the Front of the Array
 
-[`Array.unshift(item[item1, item2, itemN, ...])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift) - Adds one of more items to the front of the array and returns the new length of the array.
+[`Array.unshift(item[,item1, item2, itemN, ...])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift) - Adds one of more items to the front of the array and returns the new length of the array.
 
 ##### Remove from the Front of the Array
 
@@ -153,7 +153,7 @@ Loop over iterable objects
 ```JavaScript
 
 var arr = [1, 2, 3, 4, 5];
-for(var item in arr) {
+for(var item of arr) {
     console.log("item value is:", item)
 }
 

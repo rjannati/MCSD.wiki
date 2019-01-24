@@ -84,11 +84,11 @@ var fruitsAndVegetables = fruits.concat(vegetables);
 
 ##### Sort array
 
-[`Array.sort([compareFunction])](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) - An optional compare function can be provided that would define the sort order.
+[`Array.sort([compareFunction])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) - An optional compare function can be provided that would define the sort order.
 
 ##### Test if all elements pass a condition
 
-[`Array.every(`predicateFunction`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every) - returns true if all the elements in the array pass the test.
+[`Array.every(predicateFunction)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every) - returns true if all the elements in the array pass the test.
 
 ##### Test if one or more elements pass a condition
 

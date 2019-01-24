@@ -100,13 +100,34 @@ var fruitsAndVegetables = fruits.concat(vegetables);
 
 [`Array.map(callbackFunction(currentValue[, index[, array]])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) - returns a new array with the results of the calling function on each element in the array.
 
-TODO:  JavaScript Example
+```JavaScript
+
+var example = [1, 2, 3, 4, 5];
+
+var exampleDoubled = example.map(function(item) {
+    return item * 2;
+});
+
+//contents of exampleDoubled are: [2, 4, 6, 8, 10]
+
+```
 
 ##### `Array.reduce()`
 
 [`Array.reduce(callback[, initialValue])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce) - applies a function against an accumulator and each element in the array to reduce it to a single value.
 
 [`arr.reduceRight(callback[, initialValue])`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/ReduceRight) - same as `reduce` but operates from right (end of array) to left (start of array).
+
+The `callback` function has the following form
+
+``` JavaScript
+function callback(accumulator, currentValue[, currentIndex , array]) : accumulatedValue
+```
+
+* `accumulator` - the accumulated value of the previous callback invocation on the previous item.
+* `currentValue` - the item in the array
+* `currentIndex` - the current index of the currentValue in the array
+* `array` - the array itself.
 
 #### 2.1.1.2 Looping
 

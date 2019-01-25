@@ -398,11 +398,51 @@ See also <https://developer.mozilla.org/en-US/docs/Web/Guide/Events/Creating_and
 
 ### 2.2.2. Declare and Handle Bubbled Events
 
-TODO:
+Given the following example
+
+```HTML
+
+<div onclick="alert('div')">
+    I am Div Content
+    <p onclick="alert('p')">Hello I am a paragraph</p>
+    I am more Div Content
+</div>
+
+```
+When an event is fired, such as the `click` event in this particular case, browsers do what is called capturing and bubbling.
+
+Capturing is when a browser checks the outer most element `<html>` and checks to see if there is an on click event.  The ancestor's `click` event handler runs and executes each `click` event handler for each ancestor moving towards the actual element clicked.  At this point the actual element's event handler runs.
+
+Bubbling is the reverse of this.  The event handler at the element level is run first and then moves up to the ancestor.
+
+On most modern browsers, bubbling is the default event propogation behavior.  If capturing is desired, then the `addEventListener` method provides a means to do so via an optional parameter.
+
+To stop event bubbling, the following method on the event object of the event handler must be called.
+
+[`event.stopPropagation()`]()https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation
+
+```JavaScript
+
+element.onclick = function(e) {
+    e.stopPropagation();
+    doWork();
+}
+
+```
 
 ### 2.2.3. Handle an Event by Using an Anonymous Function
 
-TODO:
+Here are some examples below:
+
+```JavaScript
+
+targetButton.addEventListener('click', function(e) {
+
+});
+
+targetButton.onclick = function(e) { ... };
+
+```
 
 ## 2.3. Implement Exception Handling
 

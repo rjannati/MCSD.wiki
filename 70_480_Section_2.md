@@ -368,7 +368,100 @@ The mouse events emit a [`MouseEvent`](https://developer.mozilla.org/en-US/docs/
 * `'dragstart'` - fired when a user starts dragging an element
 * `'drop'` - fired when an element is dropped on a valid target
 
-//TODO: outline steps of drag and drop operation
+##### Steps for Implementing Drag and Drop
+
+###### 1. Identify What is `draggable`
+
+`draggable` elements require two things:
+
+1. A `draggable` attribute on the element
+2. A global event handler for `dragstart`
+
+```HTML
+
+<script>
+    function dragstart_handler(e) {
+        console.log("dragStart");
+        e.dataTransfer.setData("text/plain", ev.target.id);
+    }
+</script>
+<body>
+    <div id="my-draggable" draggable="true" ondragstart='dragstart_handler(event)'>
+</body>
+
+```
+
+###### 2. Define the Drag's Data
+
+Each drag event has a `dataTransfer` property that holds the event's data.  
+The `DataTransfer` object acts as a data store.  The `setData()` method is used to add items to the `DataTransfer` object.  
+
+```JavaScript
+
+function dragstart_handler(ev) {
+    ev.dataTransfer.setData("text/plain", ev.target.id);
+    ev.dataTransfer.setData("text/html", "<p>Some Paragraph</p>");
+    ev.dataTransfer.setData("text/uri-list", "http://developer.mozilla.org");
+}
+
+```
+
+[`DataTransfer`](https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer)
+[`DataTransfer.setData`](https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/setData)
+<https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Drag_operations#dragdata>
+
+###### 3. Define the Drag Image
+
+By default, the browser supplies an image that appears beside the mouse pointer during a drag.  The `DataTransfer.setDragImage()` allows you to customize that image.
+
+```JavaScript
+
+function dragstart_handler(ev) {
+
+//Create an image and use for the drag image.
+var img = new Image();
+img.src = 'example.gif';
+ev.dataTransfer.setDragImage(img, 10, 10);
+
+}
+
+```
+
+[`setDragImage()`](https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/setDragImage)
+
+###### 4. Define the Drag Effect
+
+The `DataTransfer.dropEffect` property is used to control the feedback the user is given during a drag and drop operation.
+
+The browser's cursor may indicate the type of operation that will occur.  The property can have the following values:
+
+* `copy` - indicates that the data being dragged will be copied to the drop location.
+* `move` - indicates that the data will be moved.
+* `link` - indicates that a relationship will be formed between source and drop locations.
+
+```JavaScript
+
+function dragstart_handler(ev) {
+    ev.dataTransfer.dropEffect = "copy";
+}
+
+```
+
+[`DataTransfer.dropEffect`](https://developer.mozilla.org/en-US/docs/Web/API/DataTransfer/setDragImage)
+
+###### 5. Define a Drop Zone
+
+For an element to be a drop zone, it must have the following:
+
+1. `dragover` event handler defined for the element
+2. `ondrop` event handler defined for the element
+
+<https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Drag_operations#droptargets>
+
+###### 6. Handle the Drop Effect
+
+###### 7. Drag End
+
 
 //TODO: create example
 

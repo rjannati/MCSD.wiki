@@ -458,9 +458,34 @@ For an element to be a drop zone, it must have the following:
 
 <https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Drag_operations#droptargets>
 
+```HTML
+
+<script>
+    function dragover_handler(ev) {
+        ev.preventDefault();  //prevent additional event processing
+        ev.dataTransfer.dropEffect = "move";
+    }
+
+    function drop_handler(ev) {
+        ev.preventDefault(); //prevent additional event processing
+        var data = ev.dataTransfer.getData("text/plain");
+        ev.target.appendChild(document.getElementById(data));
+    }
+</script>
+
+<body>
+    <div id="target" ondrop="drop_handler(event)" ondragover="dragover_handler(event);">Drop Zone</div>
+</body>
+
+```
+
 ###### 6. Handle the Drop Effect
 
+The handler for the `drop` event is free to process the drag data in an application specific way.  `getData()` can be used to retrieve data and process the drop accordingly.
+
 ###### 7. Drag End
+
+at this point, the `dragend` event fires at the source element which is the element that was the target of the drag start.  This event fires whether the drag was completed or canceled.
 
 
 //TODO: create example

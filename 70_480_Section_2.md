@@ -246,7 +246,7 @@ for(var i = 0; i< jobResults.length; i++) {
 
 //TODO: Write this section
 
-### 2.1.2.3. Evaluate Expressions
+#### 2.1.2.3. Evaluate Expressions
 
 //TODO: Write this section
 
@@ -485,10 +485,11 @@ The handler for the `drop` event is free to process the drag data in an applicat
 
 ###### 7. Drag End
 
-at this point, the `dragend` event fires at the source element which is the element that was the target of the drag start.  This event fires whether the drag was completed or canceled.
+At this point, the `dragend` event fires at the source element which is the element that was the target of the drag start.  This event fires whether the drag was completed or canceled.
 
+##### Example
 
-//TODO: create example
+https://codepen.io/rjannati/pen/XOdNQP
 
 #### 2.2.1.6 Creating Custom Events
 
@@ -566,7 +567,7 @@ targetButton.onclick = function(e) { ... };
 
 ### 2.3.1. Set and respond to error codes
 
-TODO:
+`Error.prototype.number` - This is a Microsoft specific implementation, but error codes can be set and handled via this property.
 
 ### 2.3.2. Throw an Exception
 
@@ -658,6 +659,90 @@ TODO: Write Summary
 The [`WebSocket`](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) API allows two way interactive communication between the browser and server.  
 
 Example: <https://codepen.io/rjannati/pen/qJzQwR>
+
+```JavaScript
+
+(function() {
+  var webSocketUri = "wss://echo.websocket.org";
+  var connected = false;
+  var webSocket = null;
+
+  var messageInput = document.getElementById("message-input");
+  var sendButton = document.getElementById("send-button");
+  var consoleElement = document.getElementById("console");
+  var connectButton = document.getElementById("connect-button");
+
+  connectButton.onclick = onConnectClick;
+  sendButton.onclick = onSendClick;
+
+  function appendToConsole(message, className) {
+    var lineToAppend = document.createElement("div");
+
+    lineToAppend.className = className;
+    lineToAppend.textContent = message;
+
+    consoleElement.appendChild(lineToAppend);
+  }
+
+  function onSendClick(e) {
+    console.log("onSendClick invoked...");
+    if (webSocket && webSocket.readyState === 1) {
+      console.log("onSendClick(): sending message ", messageInput.value);
+
+      webSocket.send(messageInput.value);
+      appendToConsole(messageInput.value, "sent");
+    }
+  }
+
+  function onConnectClick(e) {
+    console.log("onConnectClick() called...");
+
+    if (!webSocket || webSocket.readyState === 3) {
+      console.log("onConnectClick(): connecting web socket...");
+      webSocket = new WebSocket(webSocketUri);
+      webSocket.onopen = ws_onOpen;
+      webSocket.onclose = ws_onClose;
+      webSocket.onmessage = ws_onMessage;
+      webSocket.onerror = ws_onError;
+
+      connectButton.innerHTML = "Connecting...";
+      connectButton.disabled = true;
+      appendToConsole("Connecting...", "system");
+    } else {
+      console.log("onConnectClick(): closing web socket...");
+      webSocket.close();
+    }
+  }
+
+  function ws_onOpen(e) {
+    console.log("WebSocket is open.");
+    connected = true;
+    connectButton.innerHTML = "Disconnect";
+    connectButton.disabled = false;
+    appendToConsole("Connected", "system");
+  }
+
+  function ws_onClose(e) {
+    console.log("WebSocket is closing.");
+    connected = false;
+    connectButton.innerHTML = "Connect";
+    webSocket = null;
+    appendToConsole("Closed", "system");
+  }
+
+  function ws_onMessage(e) {
+    appendToConsole(e.data, "received");
+  }
+
+  function ws_onError(e) {
+    alert("An error occurred.");
+    connected = false;
+    webSocket = null;
+    connectButton.value = "Connect";
+  }
+})();
+
+```
 
 ### 2.4.5. Use JQuery to Make an AJAX Call
 

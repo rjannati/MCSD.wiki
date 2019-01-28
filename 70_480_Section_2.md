@@ -489,7 +489,7 @@ At this point, the `dragend` event fires at the source element which is the elem
 
 ##### Example
 
-https://codepen.io/rjannati/pen/XOdNQP
+<https://codepen.io/rjannati/pen/XOdNQP>
 
 #### 2.2.1.6 Creating Custom Events
 
@@ -538,7 +538,7 @@ On most modern browsers, bubbling is the default event propogation behavior.  If
 
 To stop event bubbling, the following method on the event object of the event handler must be called.
 
-[`event.stopPropagation()`]()https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation
+[`event.stopPropagation()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation)
 
 ```JavaScript
 

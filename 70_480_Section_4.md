@@ -963,7 +963,7 @@ Specifies a background image to display in the background of an element.
 ```CSS
 
 p {
-    background-image: url(https://mydomain.com/someimage.png)
+    background-image: url('https://mydomain.com/someimage.png')
 }
 
 ```

@@ -906,8 +906,11 @@ Be aware of [margin collapsing](https://developer.mozilla.org/en-US/docs/Web/CSS
 ##### width and height constraints
 
 [`min-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/min-width) - specify a minimum width for the box
+
 [`max-width`](https://developer.mozilla.org/en-US/docs/Web/CSS/max-width) - specify a max width for the box
+
 [`min-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/min-height) - specify a min height for the box
+
 [`max-height`](https://developer.mozilla.org/en-US/docs/Web/CSS/max-height) - specify a max height for the box
 
 ##### `overflow` Property

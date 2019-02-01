@@ -69,6 +69,8 @@ Semantic elements aids search engine optimization (SEO) as well as screen reader
 
 See <https://www.w3schools.com/html/html_layout.asp>
 
+---
+
 ## 1.2 Write code that interacts with UI controls
 
 Javascript provides the means to modify the web page.  The Document Object Model is the Javascript object model of the HTML document.  HTML elements can be added, deleted or manipulated via Javascript and the DOM.
